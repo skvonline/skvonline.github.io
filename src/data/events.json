@@ -5,6 +5,11 @@
     "time": "16:00 Uhr",
     "location": "Mehrgenerationentreff Sandersdorf",
     "description": "Beim Seniorennachmittag im MGT Sandersdorf werden euch unsere Wild Kidz mit ihrem Tanz verzaubern. Also schaut gerne vorbei ...",
+    "image": {
+      "src": "./src/img/events/40818.jpg",
+      "ki": false,
+      "teilweiseKi": false
+    },
     "publishAt": "2026-11-27-14:03",
     "deleteAt": "2026-12-03-23:59"
   },
