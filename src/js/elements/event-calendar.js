@@ -34,7 +34,7 @@ function formatCalendarDateTime(date, minutes) {
   return new Date(date.getTime() + minutes * 60_000).toISOString().slice(0, 19).replace(/[-:]/g, '');
 }
 
-function getCalendarNotes(event, entryTime, downloads) {
+function getCalendarNotes(event, entryTime, downloads, detailUrl) {
   const times = [
     entryTime !== null ? `Einlass: ${event.einlass.trim()}` : '',
     `Beginn: ${event.time.trim()}`,
@@ -47,6 +47,7 @@ function getCalendarNotes(event, entryTime, downloads) {
     times,
     description.content.textContent.trim(),
     downloadLines.length ? ['Downloads', ...downloadLines].join('\n') : '',
+    `Veranstaltungsdetails: ${detailUrl}`,
   ].filter(Boolean).join('\n\n');
 }
 
@@ -94,7 +95,7 @@ function createEventCalendar(event, token, detailUrl, downloads) {
     `DTSTART;TZID=Europe/Berlin:${formatCalendarDateTime(dateCheck, startMinutes)}`,
     `DTEND;TZID=Europe/Berlin:${formatCalendarDateTime(dateCheck, endMinutes)}`,
     `SUMMARY:${escapeCalendarText(event.title || 'Veranstaltung')}`,
-    `DESCRIPTION:${escapeCalendarText(getCalendarNotes(event, entryTime, downloads))}`,
+    `DESCRIPTION:${escapeCalendarText(getCalendarNotes(event, entryTime, downloads, detailUrl))}`,
     ...(event.location ? [`LOCATION:${escapeCalendarText(event.location)}`] : []),
     `URL:${detailUrl}`,
     'END:VEVENT',
