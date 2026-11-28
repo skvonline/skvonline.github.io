@@ -1,0 +1,38 @@
+{
+  "publishAt": "2026-11-23T00:00:00+01:00",
+  "deleteAt": "2027-01-23T00:00:00+01:00",
+  "steps": [
+    {
+      "title": "Beginn der Kartenvorbestellung",
+      "dates": [
+        {
+          "datetime": "2026-12-02T18:00",
+          "label": "02.12.2026 ab 18:00 Uhr"
+        }
+      ]
+    },
+    {
+      "title": "Termine zur Abholung",
+      "dates": [
+        {
+          "datetime": "2026-12-16T15:00",
+          "label": "16.12.2026 von 15:00 bis 20:00 Uhr"
+        },
+        {
+          "datetime": "2026-12-17T15:00",
+          "label": "17.12.2026 von 15:00 bis 20:00 Uhr"
+        }
+      ]
+    },
+    {
+      "title": "Beginn des freien Verkaufs",
+      "dates": [
+        {
+          "datetime": "2026-12-17T20:00",
+          "label": "17.12.2026 ab 20:00 Uhr"
+        }
+      ]
+    }
+  ],
+  "location": "Alle Termine finden im Sportis Sandersdorf statt."
+}

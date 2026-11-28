@@ -3,22 +3,40 @@
  * Lädt FAQ-Daten, rendert Fragen und Antworten und steuert Suche, Filterung und Trefferstatus.
  */
 
-function setupTicketDatesVisibility() {
-  const ticketDates = document.querySelector('.ticket-dates[data-publish-at][data-delete-at]');
-  if (!ticketDates) return;
+async function loadTicketDates(container, source, now = Date.now()) {
+  if (!container) return;
 
-  const publishAt = Date.parse(ticketDates.dataset.publishAt);
-  const deleteAt = Date.parse(ticketDates.dataset.deleteAt);
-  const now = Date.now();
+  try {
+    const response = await fetch(source);
+    if (!response.ok) return;
+    const data = await response.json();
+    const publishAt = Date.parse(data.publishAt);
+    const deleteAt = Date.parse(data.deleteAt);
+    if (!Number.isFinite(publishAt) || !Number.isFinite(deleteAt) || now < publishAt || now >= deleteAt) return;
+    if (!Array.isArray(data.steps) || !data.steps.length) return;
 
-  if (!Number.isFinite(publishAt) || !Number.isFinite(deleteAt) || publishAt >= deleteAt) {
-    console.warn('Terminblock ausgeblendet: publishAt und deleteAt müssen gültige Datumsangaben in zeitlich korrekter Reihenfolge sein.');
-    return;
+    const steps = data.steps.map((step, index) => {
+      const dates = step.dates.map((date) => (
+        `<time datetime="${escapeHtml(date.datetime)}">${escapeHtml(date.label)}</time>`
+      ));
+      const schedule = dates.length === 1
+        ? `<p>${dates[0]}</p>`
+        : `<ul>${dates.map((date) => `<li>${date}</li>`).join('')}</ul>`;
+      return `<article class="ticket-date">
+        <span class="ticket-date-step" aria-hidden="true">${index + 1}</span>
+        <h3>${escapeHtml(step.title)}</h3>
+        ${schedule}
+      </article>`;
+    });
+    container.innerHTML = `<section class="ticket-dates" aria-labelledby="ticket-dates-title">
+      <h2 id="ticket-dates-title">Aktuelle Termine zum Kartenverkauf</h2>
+      <div class="ticket-dates-list">${steps.join('')}</div>
+      ${data.location ? `<p class="ticket-dates-location">${escapeHtml(data.location)}</p>` : ''}
+    </section>`;
+  } catch {
+    // Die Seite bleibt auch ohne den optionalen Terminblock nutzbar.
   }
-
-  ticketDates.hidden = now < publishAt || now >= deleteAt;
 }
-
 
 async function loadFaqContent() {
   const container = document.getElementById('faq-content');
@@ -44,9 +62,6 @@ async function loadFaqContent() {
         ...event,
         date: eventDate.toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' }),
       };
-      const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;',
-      }[char]));
       const resolveEntry = (entry) => ({
         ...entry,
         antwort: entry.antwort.replace(/\{\{(\w+)\}\}/g, (_, key) => {

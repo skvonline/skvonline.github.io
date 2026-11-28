@@ -20,6 +20,14 @@
     gap: 1.2rem;
 }
 
+#downloads-list .download-card {
+    scroll-margin-top: 7rem;
+}
+
+#downloads-list + .btn {
+    margin-top: 1rem;
+}
+
 .download-card {
     display: flex;
     flex-direction: column;

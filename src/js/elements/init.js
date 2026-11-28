@@ -59,8 +59,10 @@ window.SKV.init = async function init() {
     normalizeComponentLinks(page);
     await setupHeaderNoticeBar(page);
     await setupHeaderNavigation(page);
-    setupTicketDatesVisibility();
-    await loadFaqContent();
+    await Promise.all([
+      loadTicketDates(document.getElementById('ticket-dates'), '../../src/data/ticket-dates.json'),
+      loadFaqContent(),
+    ]);
     setupFaqSearch();
     return;
   }

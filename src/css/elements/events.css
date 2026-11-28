@@ -1,6 +1,6 @@
 ﻿/*
  * Styles für Veranstaltungskarten, Empty-State und Veranstaltungsdetailseite.
- * Steuert Kartenlayout, Eventbilder, Aktionsbereiche und Detailseiten-Overlay.
+ * Steuert Kartenlayout, Eventbilder, Aktionsbereiche und Veranstaltungsdetails.
  */
 
 #events-grid {
@@ -189,89 +189,309 @@
 }
 
 
+.event-detail-page {
+    min-height: 65vh;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
 
-.event-detail-shell {
+.event-detail-hero {
     position: relative;
-    max-width: 920px;
-    margin: 0 auto;
-    border-radius: 34px;
-    overflow: hidden;
-    box-shadow: 0 16px 38px rgba(15, 23, 42, 0.22);
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1.15rem;
+    border-radius: 16px;
+}
+
+.event-detail-hero:not(:has(.event-detail-media)) {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.event-detail-intro {
+    align-self: center;
+    padding: clamp(0.25rem, 2vw, 1.5rem);
+}
+
+.event-detail-intro .event-detail-date {
+    font-size: 1.125rem;
+    padding: 0.35rem 0.65rem;
+}
+
+.event-detail-intro h1 {
+    margin: 0.55rem 0 0;
+    font-size: clamp(1.75rem, 3.6vw, 3rem);
+    line-height: 1.15;
+    text-align: left;
+    hyphens: auto;
+}
+
+.event-detail-actions {
+    margin-top: 1rem;
+}
+
+.event-detail-actions .news-link--more,
+.event-detail-actions .event-calendar-link,
+.event-detail-actions .news-link--share {
+    background: #fff;
+    color: var(--skv-dark);
+}
+
+.event-detail-media {
+    align-self: center;
+}
+
+.event-detail-hero:has(> .event-sold-out) {
+    margin-top: 1.5rem;
+}
+
+.event-detail-hero > .event-sold-out {
+    top: -2.4rem;
+    left: -3rem;
+    width: clamp(170px, 52vw, 255px);
+    transform: rotate(-8deg);
+}
+
+.event-detail-media .image-with-label {
+    display: block;
+    width: 100%;
 }
 
 .event-detail-image {
-    width: 100%;
-    height: clamp(300px, 62vw, 540px);
-    object-fit: cover;
-    background: #dbe6ff;
-    display: block;
-}
-
-.event-detail-shell > .image-with-label {
     display: block;
     width: 100%;
+    max-height: 29rem;
+    object-fit: contain;
+    border-radius: 12px;
 }
 
-.event-detail-overlay {
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: min(66%, 600px);
-    background: linear-gradient(
-            to left,
-            rgba(0, 0, 0, 0.9) 0%,
-            rgba(0, 0, 0, 0.78) 48%,
-            rgba(0, 0, 0, 0.22) 82%,
-            rgba(0, 0, 0, 0) 100%
-    );
-    color: #fff;
-    border-top-left-radius: min(62vw, 560px);
-    border-bottom-left-radius: min(62vw, 560px);
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
-    padding: 1rem 1.1rem 1rem 3.2rem;
-    text-align: right;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    gap: 0.35rem;
-    opacity: 1;
+.event-detail-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+    margin-top: 1rem;
 }
 
-.event-detail-overlay h2 {
-    text-align: right;
-    margin: 0 0 0.45rem;
+@media (min-width: 701px) {
+    .event-detail-body:has(.event-detail-main section):is(:has(.event-detail-facts), :has(#event-downloads section)) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+        grid-template-rows: auto 1fr;
+    }
+
+    .event-detail-body:is(:has(.event-detail-facts), :has(#event-downloads section)) > .event-detail-main {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+    }
 }
 
-.event-detail-overlay .event-details p {
-    color: #fff;
-    text-align: right;
+.event-detail-body:not(:has(section)),
+.event-detail-main:not(:has(section)),
+#event-downloads:empty,
+#event-ticket-dates:empty {
+    display: none;
+}
+
+.event-detail-main {
+    display: grid;
+    gap: 1rem;
+}
+
+.event-detail-main .ticket-dates {
+    margin-bottom: 0;
+}
+
+.event-detail-body .card h2,
+.event-detail-message h1 {
+    margin: 0 0 1rem;
+    color: var(--skv-dark);
+    text-align: left;
+}
+
+.event-detail-facts dl,
+.event-detail-facts dd {
+    margin: 0;
+}
+
+.event-detail-facts dl > div {
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--skv-light);
+}
+
+.event-detail-facts dl > div + div {
+    margin-top: 0.65rem;
+}
+
+.event-detail-facts dt {
+    margin-bottom: 0.25rem;
+    color: #475569;
+    font-size: 0.875rem;
+}
+
+.event-detail-facts dd {
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.event-detail-description,
+.event-detail-message p,
+.event-detail-loading {
+    margin: 0;
+    text-align: left;
+    line-height: 1.65;
 }
 
 .event-detail-description {
-    margin: 0.25rem 0 0;
+    max-width: 65ch;
+    white-space: pre-line;
+}
+
+.event-detail-navigation {
+    margin-top: 1rem;
+}
+
+.event-detail-navigation {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid #dce5f3;
+}
+
+.event-detail-neighbor {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 44px;
+    padding-block: 0.65rem;
+    color: var(--skv-dark);
+}
+
+.event-detail-nav-arrow {
+    display: grid;
+    flex: 0 0 2rem;
+    height: 2rem;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--skv-primary);
     color: #fff;
+}
+
+.event-detail-nav-text > span {
+    display: block;
+    margin-bottom: 0.15rem;
+    color: #475569;
+    font-size: 0.8rem;
+}
+
+.event-detail-neighbor:hover strong,
+.event-detail-neighbor:focus-visible strong {
+    text-decoration: underline;
+}
+
+.event-detail-neighbor time {
+    font-size: 0.875rem;
+    color: #475569;
+    margin-inline-start: 0.35rem;
+}
+
+.event-download-list {
+    gap: 0;
+}
+
+.event-download-list .download-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 0.65rem 0;
+    border: 0;
+    border-top: 1px solid var(--skv-light);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+}
+
+.event-download-list .download-card__top {
+    grid-column: 1;
+    justify-content: start;
+    align-items: center;
+}
+
+.event-download-list .download-card__top h3 {
+    flex: 0 1 auto;
+    font-size: 1rem;
+}
+
+.event-download-list .download-card__footer {
+    grid-column: 2;
+    margin: 0;
+    padding: 0;
+}
+
+.event-download-list .download-card__body,
+.event-download-list .download-card__filename {
+    display: none;
+}
+
+.event-download-list .download-card__action {
+    padding: 0.45rem 0.8rem;
+    font-size: 0.875rem;
+}
+
+.event-detail-next {
+    grid-column: 2;
+    flex-direction: row-reverse;
     text-align: right;
-    line-height: 1.45;
 }
 
-.event-detail-overlay .event-card-actions {
-    margin-top: 0.75rem;
-    justify-content: flex-end;
+@media (max-width: 700px) {
+    .event-detail-hero {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .event-detail-navigation {
+        gap: 0.65rem;
+    }
+
+    .event-detail-neighbor {
+        align-items: flex-start;
+        gap: 0.4rem;
+    }
+
+    .event-detail-nav-arrow {
+        flex-basis: 1.5rem;
+        height: 1.5rem;
+    }
+
+    .event-detail-neighbor time {
+        display: block;
+        margin-inline-start: 0;
+    }
+
+    .event-detail-hero:has(> .event-sold-out) {
+        margin-top: 1.75rem;
+    }
+
+    .event-detail-hero > .event-sold-out {
+        top: -2rem;
+        left: -1rem;
+        width: clamp(160px, 48vw, 180px);
+    }
+
+    .event-detail-image {
+        max-height: 20rem;
+    }
 }
 
-.event-detail-shell--no-image {
-    border-radius: 26px;
-    background: #1e3a8a;
-    padding: 1rem;
-}
+@media (max-width: 960px) {
+    .event-detail-main .ticket-dates-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
 
-.event-detail-shell--no-image .event-detail-overlay {
-    position: static;
-    border-radius: 22px 38px 22px 38px;
-    clip-path: none;
-    width: 100%;
-    padding: 1rem;
-    background: rgba(0, 0, 0, 0.45);
+    .event-download-list .download-card {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .event-download-list .download-card__footer {
+        grid-column: 1;
+        justify-self: start;
+    }
 }

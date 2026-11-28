@@ -10,6 +10,7 @@
     'hero.js',
     'links.js',
     'events.js',
+    'event-calendar.js',
     'elferrat.js',
     'royals.js',
     'vorstand.js',

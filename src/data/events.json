@@ -15,9 +15,12 @@
   },
   {
     "title": "1. Hauptfasching",
+    "showTicketDates": true,
+    "downloadIds": ["muttizettel"],
     "date": "23.01.2027",
     "time": "19:11 Uhr",
     "einlass": "18:11 Uhr",
+    "ende": "01:00 Uhr",
     "preis": "23,00 €",
     "location": "Mehrzweckhalle Sandersdorf",
     "description": "Ab geht die Party! Getreu dem Motto \"Sandoria Hellau - Horror und Grusel beim SKV\" entführen wir Euch in eine Welt voller unheimlicher Gestalten und Schreckmomente.\n\nHinweis: Eintritt ab 16 Jahren mit Muttizettel",
@@ -48,9 +51,11 @@
   },
   {
     "title": "Familienfasching",
+    "showTicketDates": true,
     "date": "24.01.2027",
     "time": "14:11 Uhr",
     "einlass": "13:11 Uhr",
+    "ende": "18:00 Uhr",
     "preis": "10,00 €",
     "location": "Mehrzweckhalle Sandersdorf",
     "description": "Auch dieses Jahr gibt es wieder unsere Veranstaltung für Familien. Wir freuen uns Euch alle begrüßen zu dürfen.\nHinweis: Eine barrierefreie Teilnahme ist problemlos möglich.",
@@ -84,6 +89,7 @@
     "date": "27.01.2027",
     "time": "16:11 Uhr",
     "einlass": "15:11 Uhr",
+    "ende": "18:00 Uhr",
     "preis": "0,00 €",
     "location": "Mehrzweckhalle Sandersdorf",
     "description": "Jetzt geht die Party ab für unsere Kids! Wir haben wie jedes Jahr ein kleines Programm für euch vorbereitet und natürlich auch schon Süßigkeiten auf Lager ;)\nNach unserem kurzen Programm haben wir auch wieder diverse Spielstände für Euch ...",
@@ -109,9 +115,12 @@
   },
   {
     "title": "2. Hauptfasching",
+    "showTicketDates": true,
+    "downloadIds": ["muttizettel"],
     "date": "30.01.2027",
     "time": "19:11 Uhr",
     "einlass": "18:11 Uhr",
+    "ende": "01:00 Uhr",
     "preis": "23,00 €",
     "location": "Mehrzweckhalle Sandersdorf",
     "description": "Ab geht die Party! Getreu dem Motto \"Sandoria Hellau - Horror und Grusel beim SKV\" entführen wir Euch in eine Welt voller unheimlicher Gestalten und Schreckmomente.\n\nHinweis: Eintritt ab 16 Jahren mit Muttizettel",
@@ -144,8 +153,9 @@
     "title": "Karnevalsumzug in Sandersdorf",
     "date": "07.02.2027",
     "time": "13:11 Uhr",
+    "ende": "17:00 Uhr",
     "location": "Stadt Sandersdorf",
-    "description": "Wie jedes Jahr möchten wir auch dieses Jahr die Session mit dem großen Karnevalsumzug durch Sandersdorf abschließen. Wir freuen uns bereits euch alle am Straßenrand zu sehen und mich euch ein letztes Mal diese Session zu feiern.\n\nIhr möchtet am Umzug teilnehmen? Das Anmeldeformular und die Sicherheitsbelehrung findet Ihr im Downloadsbereich unserer Webseite.",
+    "description": "Wie jedes Jahr möchten wir auch dieses Jahr die Session mit dem großen Karnevalsumzug durch Sandersdorf abschließen. Wir freuen uns bereits euch alle am Straßenrand zu sehen und mich euch ein letztes Mal diese Session zu feiern.\n\nIhr möchtet am Umzug teilnehmen? Das Anmeldeformular und die Sicherheitsbelehrung findet Ihr demnächst auf unserer Webseite.",
     "image": {
       "src": "./src/img/events/Umzug2027.png",
       "ki": false,
@@ -162,11 +172,6 @@
         "label": "E-Mail",
         "url": "mailto:info@skvonline.de?subject=Anfrage%20zum%20Karnevalsumzug%20Sandersdorf%202027",
         "type": "mail"
-      },
-      {
-        "label": "Zu den Downloads",
-        "url": "https://skvonline.de/downloads",
-        "type": "more"
       }
     ],
     "deleteAt": "2027-02-07-23:59"
@@ -176,6 +181,7 @@
     "date": "03.04.2027",
     "time": "18:30 Uhr",
     "einlass": "17:00 Uhr",
+    "ende": "01:00 Uhr",
     "location": "Narrhalla zu Sandersdorf – Mehrzweckhalle Sandersdorf",
     "description": "Von Vereinen, für Vereine. Geschlossene Veranstaltung für angemeldete Karnevalsvereine. Anmeldung erfolgt über Anmeldeformular, welches Ihr auf Anfrage erhaltet. Bitte beachtet, dass es um 18:00 Uhr ein Briefing für alle Akteure geben wird.",
     "publishAt": "2026-11-23-00:00",

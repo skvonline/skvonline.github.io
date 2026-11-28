@@ -71,12 +71,11 @@ Diese Checkliste wird von oben nach unten abgearbeitet. Ein Punkt gilt erst als 
 - [ ] Detailseite `/veranstaltungen/?...` lädt ohne Fehler.
 - [ ] Veranstaltungstitel wird angezeigt.
 - [ ] Browser-Tab-Titel enthält den Veranstaltungstitel.
-- [ ] Bild oder Fallback-Bild wird angezeigt.
+- [ ] Das Veranstaltungsbild wird angezeigt, sofern eines gepflegt ist.
 - [ ] Datum wird korrekt angezeigt.
 - [ ] Uhrzeit, Einlass, Preis und Ort werden korrekt angezeigt, sofern gepflegt.
 - [ ] Beschreibung wird angezeigt, sofern gepflegt.
 - [ ] Link-Buttons funktionieren.
-- [ ] Klick auf `Zurück zu den Veranstaltungen` führt zum Veranstaltungsbereich der Startseite.
 - [ ] `http://localhost:8000/veranstaltungen/` ohne Query öffnen.
 - [ ] Meldung erscheint, dass keine Veranstaltung ausgewählt wurde.
 - [ ] `http://localhost:8000/veranstaltungen/?ungueltig` öffnen.

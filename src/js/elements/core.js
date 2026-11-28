@@ -3,6 +3,12 @@
  * Diese Datei enthält Basisfunktionen, die von mehreren Seitenelementen verwendet werden.
  */
 
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;',
+  }[char]));
+}
+
 async function loadComponent(targetId, path) {
   const target = document.getElementById(targetId);
   if (!target) return;
