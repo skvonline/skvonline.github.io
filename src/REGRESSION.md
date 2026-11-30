@@ -68,7 +68,7 @@ Diese Checkliste wird von oben nach unten abgearbeitet. Ein Punkt gilt erst als 
 ## 6. Veranstaltungsdetailseite
 
 - [ ] Von einer Veranstaltung die Detail-URL über den Teilen-Link öffnen.
-- [ ] Detailseite `/veranstaltungen/?...` lädt ohne Fehler.
+- [ ] Detailseite `/veranstaltungen/?event=...` lädt ohne Fehler.
 - [ ] Veranstaltungstitel wird angezeigt.
 - [ ] Browser-Tab-Titel enthält den Veranstaltungstitel.
 - [ ] Das Veranstaltungsbild wird angezeigt, sofern eines gepflegt ist.
@@ -78,7 +78,7 @@ Diese Checkliste wird von oben nach unten abgearbeitet. Ein Punkt gilt erst als 
 - [ ] Link-Buttons funktionieren.
 - [ ] `http://localhost:8000/veranstaltungen/` ohne Query öffnen.
 - [ ] Meldung erscheint, dass keine Veranstaltung ausgewählt wurde.
-- [ ] `http://localhost:8000/veranstaltungen/?ungueltig` öffnen.
+- [ ] `http://localhost:8000/veranstaltungen/?event=ungueltig` öffnen.
 - [ ] Meldung erscheint, dass die Veranstaltung nicht gefunden wurde.
 - [ ] Zur Startseite zurückkehren.
 

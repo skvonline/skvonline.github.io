@@ -22,8 +22,8 @@ async function setupHeaderNavigation(page) {
         events.forEach((event) => {
           const item = document.createElement('li');
           const link = document.createElement('a');
-          const token = getEventDetailToken(event);
-          link.href = token ? `${root}veranstaltungen/?${token}` : `${root}#events`;
+          const query = getEventDetailQuery(event);
+          link.href = query ? `${root}veranstaltungen/${query}` : `${root}#events`;
           link.textContent = event.title;
           if (event.date) {
             const date = document.createElement('span');

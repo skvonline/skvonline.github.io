@@ -104,8 +104,9 @@ function createEventCalendar(event, token, detailUrl, downloads) {
   ].map(foldCalendarLine).join('\r\n');
 }
 
-function getEventCalendarLink(event, token, downloads) {
-  const detailUrl = new URL(`?${token}`, window.location.href).href;
+function getEventCalendarLink(event, downloads) {
+  const token = getEventSlug(event);
+  const detailUrl = new URL(getEventDetailQuery(event), window.location.href).href;
   const calendar = createEventCalendar(event, token, detailUrl, downloads);
   if (!calendar) return '';
 

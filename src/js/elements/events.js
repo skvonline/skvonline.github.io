@@ -54,41 +54,30 @@ function parseEventDateForShare(dateValue) {
   return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
 }
 
-function parseEventTimeForShare(timeValue) {
-  if (!timeValue || typeof timeValue !== 'string') {
-    return null;
-  }
-
-  const match = timeValue.match(/(\d{1,2}):(\d{2})/);
-  if (!match) {
-    return null;
-  }
-
-  const [, hour, minute] = match;
-  return `${hour.padStart(2, '0')}.${minute}`;
-}
-
 function buildEventShareUrl(event) {
   if (event?.contentId === 'narrengipfel') {
     return new URL('/narrengipfel', window.location.origin).href;
   }
-  const eventToken = getEventDetailToken(event);
-  if (!eventToken) {
-    return '';
-  }
-
-  const detailPath = `/veranstaltungen/?${eventToken}`;
-  return new URL(detailPath, window.location.origin).href;
+  const query = getEventDetailQuery(event);
+  return query ? new URL(`/veranstaltungen/${query}`, window.location.origin).href : '';
 }
 
-function getEventDetailToken(event) {
-  const datePart = parseEventDateForShare(event?.date);
-  const timePart = parseEventTimeForShare(event?.time);
-  if (!datePart || !timePart) {
-    return '';
-  }
+function getEventSlug(event) {
+  return (event?.title ?? '')
+    .toLowerCase()
+    .replaceAll('ä', 'ae')
+    .replaceAll('ö', 'oe')
+    .replaceAll('ü', 'ue')
+    .replaceAll('ß', 'ss')
+    .normalize('NFKD')
+    .replace(/\p{M}/gu, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
 
-  return `${datePart}-${timePart}`;
+function getEventDetailQuery(event) {
+  const slug = getEventSlug(event);
+  return slug ? `?event=${slug}` : '';
 }
 
 function getEventImagePath(event) {
@@ -108,21 +97,25 @@ function getEventShareButtonMarkup(event) {
   return `<button type="button" class="news-link news-link--icon news-link--share event-share-button" data-event-share-url="${shareUrl}" aria-label="Veranstaltung teilen">${NEWS_LINK_ICONS.share}</button>`;
 }
 
-function getEventNavigationMarkup(eventsByToken, currentToken) {
-  const tokens = [...eventsByToken.keys()].sort();
-  const index = tokens.indexOf(currentToken);
+function getEventNavigationMarkup(events, currentEvent) {
+  const sortedEvents = [...events].sort((first, second) => {
+    const firstDate = parseEventDateForShare(first.date) || '';
+    const secondDate = parseEventDateForShare(second.date) || '';
+    return firstDate.localeCompare(secondDate) ||
+      (parseCalendarTime(first.time) ?? -1) - (parseCalendarTime(second.time) ?? -1);
+  });
+  const index = sortedEvents.indexOf(currentEvent);
   const neighbors = [
-    { token: tokens[index - 1], label: 'Vorherige Veranstaltung', className: 'event-detail-previous', arrow: '←' },
-    { token: tokens[index + 1], label: 'Nächste Veranstaltung', className: 'event-detail-next', arrow: '→' },
+    { event: sortedEvents[index - 1], label: 'Vorherige Veranstaltung', className: 'event-detail-previous', arrow: '←' },
+    { event: sortedEvents[index + 1], label: 'Nächste Veranstaltung', className: 'event-detail-next', arrow: '→' },
   ];
-  const links = neighbors.filter(({ token }) => token).map(({ token, label, className, arrow }) => {
-    const event = eventsByToken.get(token);
-    return `<a class="event-detail-neighbor ${className}" href="?${token}">
+  const links = neighbors.filter(({ event }) => event).map(({ event, label, className, arrow }) => {
+    return `<a class="event-detail-neighbor ${className}" href="${getEventDetailQuery(event)}">
       <span class="event-detail-nav-arrow" aria-hidden="true">${arrow}</span>
       <div class="event-detail-nav-text">
         <span>${label}</span>
         <strong>${escapeHtml(event.title || 'Veranstaltung')}</strong>
-        <time datetime="${token.slice(0, 10)}">${escapeHtml(event.date)}</time>
+        <time datetime="${parseEventDateForShare(event.date) || ''}">${escapeHtml(event.date)}</time>
       </div>
     </a>`;
   });
@@ -137,14 +130,9 @@ async function loadEventDetailContent() {
     return;
   }
 
-  const query = window.location.search.slice(1).trim();
-  let eventToken = query;
-  try {
-    eventToken = decodeURIComponent(query);
-  } catch {
-    // Ein ungültig kodierter Link wird wie ein unbekannter Termin behandelt.
-  }
-  if (!eventToken) {
+  const params = new URLSearchParams(window.location.search);
+  const slug = params.get('event');
+  if (!window.location.search) {
     detailContainer.innerHTML = `<div class="card event-detail-message">
       <h1>Veranstaltungsdetails</h1>
       <p>Es wurde keine Veranstaltung ausgewählt.</p>
@@ -160,15 +148,10 @@ async function loadEventDetailContent() {
     eventsRaw = [];
   }
 
-  const eventsByToken = new Map();
   const now = new Date();
-  for (const event of Array.isArray(eventsRaw) ? eventsRaw : []) {
-    const token = getEventDetailToken(event);
-    if (token && !eventsByToken.has(token) && isVisibleByWindow(event, now)) {
-      eventsByToken.set(token, event);
-    }
-  }
-  const matchingEvent = eventsByToken.get(eventToken);
+  const events = (Array.isArray(eventsRaw) ? eventsRaw : [])
+    .filter((event) => getEventDetailQuery(event) && isVisibleByWindow(event, now));
+  const matchingEvent = events.find((event) => getEventSlug(event) === slug);
 
   if (!matchingEvent) {
     document.title = 'SKV | Veranstaltungsdetails';
@@ -225,13 +208,13 @@ async function loadEventDetailContent() {
         </div>
       ` : ''}
     </article>
-    ${getEventNavigationMarkup(eventsByToken, eventToken)}
+    ${getEventNavigationMarkup(events, matchingEvent)}
   `;
   setupEventShareButtons();
   const ticketDates = loadTicketDates(document.getElementById('event-ticket-dates'), '../src/data/ticket-dates.json', now);
   const downloads = await loadEventDownloads(document.getElementById('event-downloads'), matchingEvent.downloadIds);
   detailContainer.querySelector('.event-share-button').insertAdjacentHTML(
-    'beforebegin', getEventCalendarLink(matchingEvent, eventToken, downloads),
+    'beforebegin', getEventCalendarLink(matchingEvent, downloads),
   );
   await ticketDates;
 }

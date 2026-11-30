@@ -1244,7 +1244,7 @@ In `narrengipfel.json` steuert `next` den größeren Veranstaltungsbereich:
   "edition": "2. Sandersdorfer Narrengipfel",
   "date": "2027-04-03",
   "location": "Narrhalla zu Sandersdorf – Mehrzweckhalle Sandersdorf",
-  "detailsUrl": "/veranstaltungen/?2027-04-03-18.30"
+  "detailsUrl": "/veranstaltungen/?event=2-sandersdorfer-narrengipfel"
 }
 ```
 
@@ -1285,9 +1285,11 @@ Verkaufs-/Terminblock. Veranstaltungsplatzhalter in Antworten bleiben unterstüt
 Das Untermenü unter „Veranstaltungen“ lädt dieselbe `events.json` wie die Startseite.
 Es enthält alle aktuell über `publishAt` und `deleteAt` veröffentlichten Einträge,
 auch ausverkaufte Veranstaltungen, sowie einen Link zur Veranstaltungsübersicht.
-Die Reihenfolge entspricht der JSON-Datei. Datum und Uhrzeit bilden wie bei den
-bestehenden Veranstaltungsdetails den Link `/veranstaltungen/?JJJJ-MM-TT-HH.MM`.
-Ohne vollständige Detaildaten führt der Eintrag zur Veranstaltungsübersicht.
+Die Reihenfolge entspricht der JSON-Datei. Der Titel bestimmt den Detail-Link.
+Aus „1. Hauptfasching“ wird `/veranstaltungen/?event=1-hauptfasching`. Umlaute
+werden als `ae`, `oe` und `ue` geschrieben, `ß` als `ss`. Die abgeleiteten
+Namen müssen für gleichzeitig sichtbare Veranstaltungen eindeutig sein.
+Eine Titeländerung kann den Detail-Link ändern.
 Bei leerer Liste oder Ladefehler bleibt der bisherige Veranstaltungslink erhalten.
 
 Desktop: Untermenü per Hover oder Tastaturfokus. Mobil: per Antippen öffnen und
