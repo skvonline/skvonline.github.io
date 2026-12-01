@@ -17,9 +17,6 @@
     document.head.append(gate);
 
     async function startPreview() {
-      if (!pageUrl.searchParams.get('branch')?.trim()) {
-        throw new Error('Für den Dev-Modus fehlt der Parameter branch.');
-      }
       if (!navigator.serviceWorker) {
         throw new Error('Die Dev-Vorschau benötigt einen Browser mit Service-Worker-Unterstützung über HTTPS.');
       }

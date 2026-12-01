@@ -1335,8 +1335,9 @@ fehlgeschlagenen Statusabruf zeigt die Website die reguläre Seite.
 
 ### Branch-Vorschau mit dem Dev-Modus
 
-Den gewünschten Branch zu GitHub pushen und die Seite mit beiden Parametern
-öffnen, zum Beispiel
+Die Seite mit `?mode=dev` öffnen. Die Kachel zeigt **Branch Produktion**.
+Im Kachelmenü lässt sich ein zu GitHub gepushter Branch auswählen und die Kachel
+unten links oder unten rechts platzieren. Als Direktlink funktioniert weiterhin
 `https://www.skvonline.de/faq/?mode=dev&branch=dev-narrengipfel`.
 Die Vorschau benötigt JavaScript und einen Browser mit Service-Worker-Unterstützung
 über HTTPS. Beim ersten Aufruf lädt der Browser die Seite nach der Aktivierung
@@ -1344,7 +1345,19 @@ des Service Workers automatisch neu.
 
 Die Adresse bleibt auf `www.skvonline.de`. Der Service Worker lädt HTML,
 Skripte, Styles, Bilder und Daten aus dem ausgewählten Branch. Interne Seitenlinks
-übernehmen die beiden Parameter beim Weiterklicken. Die Anzeige nennt den
-aktiven Branch. **Dev-Modus beenden** entfernt beide Parameter und öffnet
+übernehmen die aktiven Dev-Parameter beim Weiterklicken. Das gilt auch für
+Dateilinks und Downloads. Fehlt eine Datei im gewählten Branch, liefert die
+Vorschau HTTP 404.
+**Dev-Modus beenden** entfernt die Dev-Parameter und öffnet
 dieselbe Unterseite in der Live-Version.
 Die Parameter sind öffentlich nutzbar und stellen keinen Zugriffsschutz dar.
+
+Mit **Zeitreise** lässt sich ein lokales Datum mit Uhrzeit einstellen. Die
+Testuhr kann angehalten werden oder mit 1×, 10×, 60× oder 3600× laufen.
+**Zeitreise übernehmen** lädt die Seite mit der neuen Testzeit. Laufende
+Countdowns nutzen die Testuhr direkt. Für Inhalte, die beim Seitenaufbau
+gefiltert werden, gibt es **Inhalte neu laden**. Während der Zeitreise lädt ein
+sichtbarer Tab einmal pro Minute neu. Ein geöffnetes Menü und die Eingaben
+bleiben dabei erhalten. Ist der Tab im Hintergrund, wird eine fällige
+Aktualisierung beim Zurückwechseln nachgeholt.
+**Echtzeit** setzt die Testuhr zurück. Die Einstellungen gelten im aktuellen Tab.
