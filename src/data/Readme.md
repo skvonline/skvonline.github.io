@@ -1343,7 +1343,8 @@ Die Vorschau benötigt JavaScript und einen Browser mit Service-Worker-Unterstü
 des Service Workers automatisch neu.
 
 Die Adresse bleibt auf `www.skvonline.de`. Der Service Worker lädt HTML,
-Skripte, Styles, Bilder und Daten aus dem ausgewählten Branch. Für jede
-Unterseite, die als Vorschau angezeigt werden soll, müssen beide Parameter in
-der Adresse stehen. Ohne sie liefert GitHub Pages die Live-Version aus.
+Skripte, Styles, Bilder und Daten aus dem ausgewählten Branch. Interne Seitenlinks
+übernehmen die beiden Parameter beim Weiterklicken. Die Anzeige nennt den
+aktiven Branch. **Dev-Modus beenden** entfernt beide Parameter und öffnet
+dieselbe Unterseite in der Live-Version.
 Die Parameter sind öffentlich nutzbar und stellen keinen Zugriffsschutz dar.

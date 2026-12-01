@@ -58,21 +58,66 @@ function fetchFile(commit, pathname, range) {
   });
 }
 
+function showDevPreview() {
+  const branch = new URL(location.href).searchParams.get('branch');
+
+  function keepPreview(event) {
+    const link = event.target.closest?.('a[href]:not([download])');
+    if (!link || link.getAttribute('href').startsWith('#')) return;
+    const target = new URL(link.href, location.href);
+    if (target.origin !== location.origin || !/^https?:$/.test(target.protocol)) return;
+    if (/\.[^/]+$/.test(target.pathname) && !/\.html?$/i.test(target.pathname)) return;
+    target.searchParams.set('mode', 'dev');
+    target.searchParams.set('branch', branch);
+    link.href = target.href;
+  }
+
+  // Auch Links aus nachgeladenen Komponenten und Menüs bleiben in der Vorschau.
+  for (const type of ['click', 'auxclick', 'contextmenu']) {
+    document.addEventListener(type, keepPreview, true);
+  }
+
+  function showNotice() {
+    const host = document.createElement('skv-dev-vorschau');
+    const shadow = host.attachShadow({ mode: 'open' });
+    shadow.innerHTML = `
+      <style>
+        :host { position: fixed; bottom: 1rem; left: 1rem; z-index: 2147483647;
+                box-sizing: border-box; max-width: calc(100vw - 2rem); background: #14264d;
+                color: white; border-radius: .75rem; padding: .75rem;
+                box-shadow: 0 .25rem 1rem #14264d40; font: .9rem/1.4 system-ui, sans-serif; }
+        p { margin: 0 0 .5rem; overflow-wrap: anywhere; }
+        button { font: inherit; font-weight: 600; padding: .5rem .75rem; border: 0;
+                 border-radius: .4rem; background: white; color: #14264d; cursor: pointer; }
+      </style>
+      <p role="status"></p><button type="button">Dev-Modus beenden</button>`;
+    shadow.querySelector('p').textContent = `Dev-Modus · Branch ${branch}`;
+    shadow.querySelector('button').addEventListener('click', () => {
+      const live = new URL(location.href);
+      live.searchParams.delete('mode');
+      live.searchParams.delete('branch');
+      location.replace(live.href);
+    });
+    // Außerhalb des Bodys bleibt die Anzeige auch bei aktiver Wartung sichtbar.
+    document.documentElement.append(host);
+  }
+
+  document.addEventListener('DOMContentLoaded', showNotice, { once: true });
+}
+
 async function servePreview(event, url, commit) {
   const navigation = event.request.mode === 'navigate';
   let path = url.pathname;
-  if (path.endsWith('/')) path += 'index.html';
-  const range = event.request.headers.get('Range');
-  let file = await fetchFile(commit, path, range);
-
-  if (navigation && file.status === 404 && !url.pathname.endsWith('/')) {
-    path = `${url.pathname}/index.html`;
-    file = await fetchFile(commit, path);
-    if (file.ok) {
+  if (navigation && !path.endsWith('/') && !/\.[^/]+$/.test(path)) {
+    const index = await fetchFile(commit, `${path}/index.html`);
+    if (index.ok) {
       url.pathname += '/';
       return Response.redirect(url.href);
     }
   }
+  if (path.endsWith('/')) path += 'index.html';
+  const range = event.request.headers.get('Range');
+  const file = await fetchFile(commit, path, range);
 
   if (!file.ok) {
     if (file.status === 404) return errorResponse('Die Datei fehlt im gewählten Branch.', 404);
@@ -95,11 +140,11 @@ async function servePreview(event, url, commit) {
   if (navigation && extension === 'html') {
     // Der Einstiegspunkt erkennt damit die fertig geladene Branch-Seite.
     const html = await file.text();
-    const marker = '<script>window.SKV_DEV_PREVIEW = true;</script>';
+    const marker = `<script>window.SKV_DEV_PREVIEW = true; (${showDevPreview.toString()})();</script>`;
     const head = /<head(?:\s[^>]*)?>/i;
     const withMarker = head.test(html)
-      ? html.replace(head, `$&${marker}`)
-      : html.replace(/^(\uFEFF?\s*<!doctype[^>]*>)?/i, `$1${marker}`);
+      ? html.replace(head, (opening) => opening + marker)
+      : html.replace(/^(\uFEFF?\s*<!doctype[^>]*>)?/i, (opening) => opening + marker);
     return new Response(withMarker, { headers });
   }
 

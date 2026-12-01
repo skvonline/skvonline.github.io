@@ -132,7 +132,9 @@ async function loadEventDetailContent() {
 
   const params = new URLSearchParams(window.location.search);
   const slug = params.get('event');
-  if (!window.location.search) {
+  params.delete('mode');
+  params.delete('branch');
+  if (!params.size) {
     detailContainer.innerHTML = `<div class="card event-detail-message">
       <h1>Veranstaltungsdetails</h1>
       <p>Es wurde keine Veranstaltung ausgewählt.</p>
