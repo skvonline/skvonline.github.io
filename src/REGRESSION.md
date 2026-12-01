@@ -417,7 +417,8 @@ Uhr geprüft; fehlende und unbegrenzte Konfigurationen ebenfalls.
 ## Wartungsmodus
 
 - Der ContentManager schreibt ausschließlich `src/data/wartungsmodus.json` auf
-  `main`. Die Website zeigt den neuen Status nach dem Deployment an.
+  den ausgewählten Ziel-Branch. Beim Wechsel des Ziel-Branches wird dessen
+  Wartungsstatus geladen. Die Website zeigt den neuen Status nach dem Deployment an.
 - Im normalen Browser-Tab die Startseite, einen Direktlink und eine unbekannte
   URL öffnen. Bei aktivem Modus erscheint jeweils die Wartungsansicht.
 - Eine Seite mit `?mode=debug` öffnen und im selben Tab weiterklicken. Die

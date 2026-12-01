@@ -1320,7 +1320,8 @@ zweimal vorkommt, berechnet der Debug-Modus die Dauer ab dem ersten Vorkommen.
 
 1. Im ContentManager unter **Wartungsmodus der Website** den Modus einschalten
    und den Commit-Dialog mit dem GitHub-Token abschließen. Der Schalter schreibt
-   die Statusdatei auf `main`. Besucher sehen die Änderung nach dem Deployment.
+   die Statusdatei auf den ausgewählten **Ziel-Branch (Commit)**. Besucher
+   sehen die Änderung, sobald dieser Stand auf der Live-Website bereitgestellt ist.
 2. Nach der Korrektur die betroffene Seite mit `?mode=debug` öffnen. Wenn die
    Adresse schon URL-Parameter enthält, `&mode=debug` anhängen. Der Debug-Modus
    bleibt beim Weiterklicken im selben Tab aktiv. Bei aktiver Wartung zeigt er
@@ -1331,3 +1332,18 @@ zweimal vorkommt, berechnet der Debug-Modus die Dauer ab dem ersten Vorkommen.
 
 Der Debug-Parameter ist öffentlich nutzbar. Ohne JavaScript oder bei einem
 fehlgeschlagenen Statusabruf zeigt die Website die reguläre Seite.
+
+### Branch-Vorschau mit dem Dev-Modus
+
+Den gewünschten Branch zu GitHub pushen und die Seite mit beiden Parametern
+öffnen, zum Beispiel
+`https://www.skvonline.de/faq/?mode=dev&branch=dev-narrengipfel`.
+Die Vorschau benötigt JavaScript und einen Browser mit Service-Worker-Unterstützung
+über HTTPS. Beim ersten Aufruf lädt der Browser die Seite nach der Aktivierung
+des Service Workers automatisch neu.
+
+Die Adresse bleibt auf `www.skvonline.de`. Der Service Worker lädt HTML,
+Skripte, Styles, Bilder und Daten aus dem ausgewählten Branch. Für jede
+Unterseite, die als Vorschau angezeigt werden soll, müssen beide Parameter in
+der Adresse stehen. Ohne sie liefert GitHub Pages die Live-Version aus.
+Die Parameter sind öffentlich nutzbar und stellen keinen Zugriffsschutz dar.
