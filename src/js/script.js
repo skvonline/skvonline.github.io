@@ -1,5 +1,6 @@
 ﻿/*
  * Zentraler JavaScript-Einstiegspunkt der Webseite.
+ * Prüft den Wartungsmodus vor der Anzeige der Seite.
  * Lädt die fachlichen Skriptdateien aus src/js/elements und startet danach die Seiteninitialisierung.
  */
 
@@ -25,7 +26,40 @@
   ];
 
   const currentScript = document.currentScript;
-  const baseUrl = currentScript ? new URL('./elements/', currentScript.src) : new URL('./elements/', window.location.href);
+  const scriptUrl = currentScript?.src || window.location.href;
+  const baseUrl = new URL('./elements/', scriptUrl);
+  const ready = new Promise((resolve) => {
+    if (document.readyState !== 'loading') resolve();
+    else document.addEventListener('DOMContentLoaded', resolve, { once: true });
+  });
+
+  async function wartungsmodusAktiv() {
+    // Die ContentManager-Vorschau läuft in einem srcdoc-Iframe.
+    if (!['http:', 'https:'].includes(location.protocol)) return false;
+
+    const gate = document.createElement('style');
+    gate.textContent = 'html { opacity: 0 !important; }';
+    document.head.append(gate);
+
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 3000);
+    let aktiv = false;
+    try {
+      const url = new URL('wartungsmodus.js', baseUrl);
+      const response = await fetch(url, { signal: controller.signal });
+      if (!response.ok) throw new Error('Das Wartungsskript konnte nicht geladen werden.');
+      const source = await response.text();
+      const pruefeWartungsmodus = Function(`${source}\nreturn pruefeWartungsmodus;\n//# sourceURL=${url.href}`)();
+      aktiv = await pruefeWartungsmodus(new URL('../data/wartungsmodus.json', scriptUrl), gate, ready);
+      return aktiv;
+    } catch (error) {
+      console.error(error);
+      return false;
+    } finally {
+      clearTimeout(timeout);
+      if (!aktiv) gate.remove();
+    }
+  }
 
   async function loadScriptSource(fileName) {
     const url = new URL(fileName, baseUrl);
@@ -37,8 +71,10 @@
     return `\n/* ${fileName} */\n${await response.text()}`;
   }
 
-  Promise.all(elementScripts.map(loadScriptSource))
-    .then((sources) => {
+  wartungsmodusAktiv()
+    .then(async (aktiv) => {
+      if (aktiv) return;
+      const [sources] = await Promise.all([Promise.all(elementScripts.map(loadScriptSource)), ready]);
       Function(`${sources.join('\n')}\n//# sourceURL=${new URL('skv-elements.bundle.js', baseUrl).href}`)();
 
       if (window.SKV && typeof window.SKV.init === 'function') {

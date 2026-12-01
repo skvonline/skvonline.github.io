@@ -38,6 +38,7 @@ Dieses Dokument beschreibt **alle JSON-Dateien** im Projekt, inklusive:
   - [Gastvereinszitate pflegen](#gastvereinszitate-pflegen)
   - [Nächste Ausgabe optional bewerben](#nächste-ausgabe-optional-bewerben)
 - [Veranstaltungs-Untermenü im Header](#veranstaltungs-untermenü-im-header)
+- [Wartungsmodus](#wartungsmodus-wartungsmodusjson)
 
 ## 1) Globale Regeln für alle JSON-Dateien
 
@@ -1295,3 +1296,38 @@ Bei leerer Liste oder Ladefehler bleibt der bisherige Veranstaltungslink erhalte
 Desktop: Untermenü per Hover oder Tastaturfokus. Mobil: per Antippen öffnen und
 schließen; lange Listen sind scrollbar. Die Liste wird beim Seitenaufruf neu geladen
 und anhand der vorhandenen Zeitsteuerung gefiltert.
+
+## Wartungsmodus (`wartungsmodus.json`)
+
+Die Datei `src/data/wartungsmodus.json` enthält den öffentlichen Wartungsstatus
+der Website. `enabled` ist ein Pflichtfeld vom Typ Boolean. Der Standardwert
+ist `false`. Bei `true` erscheint die Wartungsansicht auch auf Direktlinks
+und auf der 404-Seite. Der zentrale Einstiegspunkt `src/js/script.js` lädt
+`src/js/elements/wartungsmodus.js` vor der regulären Seiteninitialisierung.
+
+```json
+{
+  "enabled": false,
+  "changedAt": "2026-12-01-17:07:00"
+}
+```
+
+`changedAt` enthält die letzte Statusänderung im Format `JJJJ-MM-TT-HH:mm:ss`.
+Der ContentManager speichert beim Ein- und Ausschalten die Berliner Ortszeit
+(`Europe/Berlin`, MEZ im Winter und MESZ im Sommer). `null` steht für einen
+unbekannten Änderungszeitpunkt. Wenn bei der Herbstumstellung dieselbe Uhrzeit
+zweimal vorkommt, berechnet der Debug-Modus die Dauer ab dem ersten Vorkommen.
+
+1. Im ContentManager unter **Wartungsmodus der Website** den Modus einschalten
+   und den Commit-Dialog mit dem GitHub-Token abschließen. Der Schalter schreibt
+   die Statusdatei auf `main`. Besucher sehen die Änderung nach dem Deployment.
+2. Nach der Korrektur die betroffene Seite mit `?mode=debug` öffnen. Wenn die
+   Adresse schon URL-Parameter enthält, `&mode=debug` anhängen. Der Debug-Modus
+   bleibt beim Weiterklicken im selben Tab aktiv. Bei aktiver Wartung zeigt er
+   die Dauer seit dem Einschalten. Über **Debug-Modus beenden**
+   zurück zur Besucheransicht wechseln.
+3. Im ContentManager den Modus ausschalten und nach dem Deployment die Seite
+   neu laden.
+
+Der Debug-Parameter ist öffentlich nutzbar. Ohne JavaScript oder bei einem
+fehlgeschlagenen Statusabruf zeigt die Website die reguläre Seite.

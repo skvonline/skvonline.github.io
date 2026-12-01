@@ -413,3 +413,17 @@ Uhr geprüft; fehlende und unbegrenzte Konfigurationen ebenfalls.
 - [ ] Mobile Liste lässt sich per Antippen öffnen/schließen und bei vielen Einträgen scrollen.
 - [ ] Zugeklappte mobile Untermenüs werden per Tab übersprungen.
 - [ ] Leere Liste oder Ladefehler lassen einen funktionierenden Übersichtslink zurück.
+
+## Wartungsmodus
+
+- Der ContentManager schreibt ausschließlich `src/data/wartungsmodus.json` auf
+  `main`. Die Website zeigt den neuen Status nach dem Deployment an.
+- Im normalen Browser-Tab die Startseite, einen Direktlink und eine unbekannte
+  URL öffnen. Bei aktivem Modus erscheint jeweils die Wartungsansicht.
+- Eine Seite mit `?mode=debug` öffnen und im selben Tab weiterklicken. Die
+  reguläre Seite bleibt sichtbar. Über „Debug-Modus beenden“ wieder zur
+  Wartungsansicht wechseln und dabei andere URL-Parameter beibehalten.
+- Im ContentManager den Modus ausschalten. Nach dem Deployment über
+  „Seite neu laden“ prüfen, dass die reguläre Seite wieder erscheint.
+- Der Status wird im Browser geprüft. Ohne JavaScript oder bei einem
+  fehlgeschlagenen Statusabruf wird die reguläre Seite angezeigt.
