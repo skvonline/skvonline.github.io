@@ -3,7 +3,21 @@
     "id": "muttizettel",
     "title": "Muttizettel",
     "description": "Das ist der offizielle Muttizettel des Sandersdorfer Karnevalsverein e. V. Alle Minderjährigen Gäste unserer Veranstaltungen benötigen diesen ausgefüllt am Eingang. Bitte beachtet, dass der Muttizettel nur in Verbindung mit einem Ausweis gültig ist. Weiter Informationen zum Muttizettel findest du in unserem <a href='../faq/?Muttizettel'>FAQ</a>.",
-    "file": "./../src/downloads/Muttizettel.pdf",
+    "file": "./src/downloads/Muttizettel.pdf",
+    "label": "Download"
+  },
+  {
+    "id": "AnmeldungUmzug2027",
+    "title": "Anmeldeformular Karnevalsumzug Sandersdorf 2027",
+    "description": "Für alle Narrinnen und Narren, die 2027 am Karnevalsumzug in Sandersdorf teilnehmen möchten. Bitte beachtet, dass eine Sicherheitsbelehrung aller Teilnehmer unerlässlich ist. Diese findet ihr ebenfalls im Download-Bereich unserer Webseite. Bei Fragen zum Karnevalsumzug in Sandersdorf könnt ihr euch an umzug@skvonline.de wenden.",
+    "file": "./src/downloads/SKV_2027_Anmeldeformular_Karnevalsumzug_Sandersdorf.pdf",
+    "label": "Download"
+  },
+  {
+    "id": "SicherheitsbelehrungUmzug2027",
+    "title": "Sicherheitsbelehrung Karnevalsumzug Sandersdorf 2027",
+    "description": "Die Sicherheitsbelehrung sollte von allen Teilnehmern des Karnevalsumzugs Sandersdorf zur Kenntniss genommen werden. Diese Belehrung ist separat mit Unterschriften der Verantwortlichen bzw. des \nFahrzeug-Führers zu bestätigen.",
+    "file": "./src/downloads/SKV_2027_Sicherheitsbelehrung_Karnevalsumzug_Sandersdorf.pdf",
     "label": "Download"
   }
 ]
