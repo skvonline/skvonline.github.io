@@ -166,5 +166,13 @@
       "teilweiseKi": false
     },
     "alt": "Die Lebensmittelmanufaktur"
+  },
+  {
+    "image": {
+      "src": "./src/img/gallerys/sponsors/41924.png",
+      "ki": false,
+      "teilweiseKi": false
+    },
+    "alt": "Gottloeber Apotheken"
   }
 ]
