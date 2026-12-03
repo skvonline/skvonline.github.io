@@ -1,6 +1,21 @@
 [
   {
     "icon": "website",
+    "text": "Informationen zum Kartenverkauf",
+    "url": "https://www.skvonline.de/faq/kartenverkauf"
+  },
+  {
+    "icon": "website",
+    "text": "Informationen zum Muttizettel",
+    "url": "https://www.skvonline.de/faq/?Muttizettel"
+  },
+  {
+    "icon": "website",
+    "text": "Karnevalsumzug 2027",
+    "url": "https://www.skvonline.de/veranstaltungen/?event=karnevalsumzug-in-sandersdorf"
+  },
+  {
+    "icon": "website",
     "text": "Webseite",
     "url": "https://www.skvonline.de"
   },
@@ -13,15 +28,5 @@
     "icon": "facebook",
     "text": "Facebook",
     "url": "https://www.facebook.com/sandersdorfer.karnevalsverein"
-  },
-  {
-    "icon": "website",
-    "text": "Informationen zum Kartenverkauf",
-    "url": "https://www.skvonline.de/faq/kartenverkauf"
-  },
-  {
-    "icon": "website",
-    "text": "Informationen zum Muttizettel",
-    "url": "https://www.skvonline.de/faq/?Muttizettel"
   }
 ]
