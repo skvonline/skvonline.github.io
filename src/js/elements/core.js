@@ -125,8 +125,19 @@ function chunkRender({ items, containerId, buttonId, chunkSize, renderItem }) {
   renderNextChunk();
   if (items.length > chunkSize) {
     button.hidden = false;
-    button.addEventListener('click', renderNextChunk);
+    button.onclick = renderNextChunk;
   }
+}
+
+function renderOnDevTimeChange(render, signal) {
+  if (window.SKV_DEV_PREVIEW) {
+    window.addEventListener('skv-dev-time-change', render, { signal });
+  }
+  return render();
+}
+
+function sameEntries(previous, current) {
+  return previous?.length === current.length && current.every((entry, index) => entry === previous[index]);
 }
 
 function parseVisibilityTimestamp(value) {

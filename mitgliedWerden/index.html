@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8"/>
+    <script src="/src/js/script.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>SKV | Mitglied werden</title>
+    <meta name="description" content="Mach beim Sandersdorfer Karnevalsverein mit und lerne den SKV unverbindlich kennen."/>
+    <link rel="stylesheet" href="../src/css/style.css"/>
+    <link rel="stylesheet" href="../src/css/elements/membership-form.css"/>
+    <script src="../src/js/elements/membership-form.js" defer></script>
+    <link rel="icon" href="../src/img/logo.png">
+</head>
+<body data-page="membership">
+<div id="header-component"></div>
+
+<main class="section legal-page">
+    <section class="container membership-layout" aria-labelledby="membership-title">
+        <div class="membership-intro">
+            <h1 id="membership-title">Mitglied werden</h1>
+            <p>Ob auf der Bühne oder hinter den Kulissen: Sag uns, wo du beim Sandersdorfer Karneval mitmachen möchtest. Wir freuen uns, dich kennenzulernen.</p>
+            <p>Bei Fragen erreichst du uns unter <a href="mailto:info@skvonline.de">info@skvonline.de</a>.</p>
+        </div>
+
+        <form id="membership-form" class="card membership-form">
+            <label for="membership-name">Vor- und Nachname</label>
+            <input id="membership-name" name="name" autocomplete="name" maxlength="100" required>
+
+            <label for="membership-phone">Telefonnummer <span>(optional)</span></label>
+            <input id="membership-phone" name="phone" type="tel" autocomplete="tel" maxlength="50">
+
+            <label for="membership-age">Altersgruppe <span>(optional)</span></label>
+            <select id="membership-age" name="age">
+                <option value="">Bitte auswählen</option>
+                <option>Jünger als 5</option>
+                <option>5 – 10</option>
+                <option>11 – 15</option>
+                <option>16 und älter</option>
+            </select>
+
+            <label for="membership-interest">Was interessiert dich?</label>
+            <select id="membership-interest" name="interest" required>
+                <option value="">Bitte auswählen</option>
+                <option>Tanz und Bühne</option>
+                <option>Organisation und Hilfe hinter den Kulissen</option>
+                <option>Kinder- und Jugendgruppen</option>
+                <option>Den Verein erst einmal kennenlernen</option>
+            </select>
+
+            <label for="membership-message">Deine Nachricht <span>(optional)</span></label>
+            <textarea id="membership-message" name="message" rows="4" maxlength="500"></textarea>
+
+            <p id="membership-hint">Der Entwurf öffnet sich in deinem E-Mail-Programm. Dort kannst du ihn bearbeiten und absenden.</p>
+            <button type="submit" class="btn" aria-describedby="membership-hint" disabled>E-Mail-Entwurf öffnen</button>
+            <noscript><p>Schreib uns direkt an <a href="mailto:info@skvonline.de">info@skvonline.de</a>.</p></noscript>
+        </form>
+    </section>
+</main>
+
+<div id="footer-component"></div>
+</body>
+</html>

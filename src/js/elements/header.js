@@ -11,34 +11,44 @@ async function setupHeaderNavigation(page) {
       const response = await fetch(`${root}src/data/events.json`);
       if (!response.ok) throw new Error('Veranstaltungsmenü konnte nicht geladen werden.');
       const entries = await response.json();
-      const events = Array.isArray(entries) ? entries.filter((event) => event?.title && isVisibleByWindow(event)) : [];
-      if (events.length) {
-        const overview = document.createElement('li');
-        const overviewLink = document.createElement('a');
-        overviewLink.href = `${root}#events`;
-        overviewLink.textContent = 'Alle Veranstaltungen';
-        overview.append(overviewLink);
-        submenu.append(overview);
-        events.forEach((event) => {
-          const item = document.createElement('li');
-          const link = document.createElement('a');
-          const query = getEventDetailQuery(event);
-          link.href = query ? `${root}veranstaltungen/${query}` : `${root}#events`;
-          link.textContent = event.title;
-          if (event.date) {
-            const date = document.createElement('span');
-            date.className = 'header-event-date';
-            date.textContent = event.date;
-            link.append(date);
-          }
-          item.append(link);
-          submenu.append(item);
-        });
-        submenu.closest('[data-events-menu]').classList.add('has-submenu');
-        submenu.hidden = false;
-      } else {
-        submenu.remove();
-      }
+      let previousEvents;
+      renderOnDevTimeChange(() => {
+        const events = Array.isArray(entries) ? entries.filter((event) => event?.title && isVisibleByWindow(event)) : [];
+        if (sameEntries(previousEvents, events)) return;
+        const isUpdate = previousEvents !== undefined;
+        previousEvents = events;
+        submenu.replaceChildren();
+        const parent = submenu.closest('[data-events-menu]');
+        parent.classList.toggle('has-submenu', events.length > 0);
+        submenu.hidden = events.length === 0;
+        if (events.length) {
+          const overview = document.createElement('li');
+          const overviewLink = document.createElement('a');
+          overviewLink.href = `${root}#events`;
+          overviewLink.textContent = 'Alle Veranstaltungen';
+          overview.append(overviewLink);
+          submenu.append(overview);
+          events.forEach((event) => {
+            const item = document.createElement('li');
+            const link = document.createElement('a');
+            const query = getEventDetailQuery(event);
+            link.href = query ? `${root}veranstaltungen/${query}` : `${root}#events`;
+            link.textContent = event.title;
+            if (event.date) {
+              const date = document.createElement('span');
+              date.className = 'header-event-date';
+              date.textContent = event.date;
+              link.append(date);
+            }
+            item.append(link);
+            submenu.append(item);
+          });
+        }
+        if (isUpdate) {
+          setupMobileMenu();
+          setupHeaderSmoothScroll();
+        }
+      });
     } catch (error) {
       console.warn(error);
       submenu.remove();
@@ -85,11 +95,11 @@ function setupMobileMenu() {
     });
   });
 
-  button.addEventListener('click', () => {
+  button.onclick = () => {
     const isExpanded = button.getAttribute('aria-expanded') === 'true';
     button.setAttribute('aria-expanded', String(!isExpanded));
     mobileNav.hidden = isExpanded;
-  });
+  };
 }
 
 function setupHeaderSmoothScroll() {
@@ -103,7 +113,7 @@ function setupHeaderSmoothScroll() {
   }
 
   headerLinks.forEach((link) => {
-    link.addEventListener('click', (event) => {
+    link.onclick = (event) => {
       if (event.defaultPrevented) return;
       const targetUrl = new URL(link.href, window.location.href);
       const isSamePage = targetUrl.pathname === window.location.pathname;
@@ -132,7 +142,7 @@ function setupHeaderSmoothScroll() {
       if (menuButton) {
         menuButton.setAttribute('aria-expanded', 'false');
       }
-    });
+    };
   });
 }
 
@@ -212,13 +222,7 @@ async function setupHeaderNoticeBar(page) {
     rawEntries = [];
   }
 
-  const notices = normalizeNotices(rawEntries);
-  if (notices.length === 0) {
-    noticeBar.hidden = true;
-    return;
-  }
-
-  let activeNotices = notices;
+  let activeNotices = [];
   let countdownIntervalId = null;
 
   function renderNoticeTrack() {
@@ -310,11 +314,23 @@ async function setupHeaderNoticeBar(page) {
     }
   }
 
-  renderNoticeTrack();
-  refreshCountdownsAndPruneExpired();
   bindResizeHandler();
-  if (activeNotices.some((entry) => entry.countdownTarget)) {
-    countdownIntervalId = window.setInterval(refreshCountdownsAndPruneExpired, 1000);
-  }
+  renderOnDevTimeChange(() => {
+    const now = new Date();
+    const notices = normalizeNotices(rawEntries).filter((entry) => !entry.countdownTarget || now < entry.countdownTarget);
+    const unchanged = notices.length === activeNotices.length && notices.every((entry, index) => {
+      const current = activeNotices[index];
+      return entry.text === current.text
+        && entry.countdownTarget?.getTime() === current.countdownTarget?.getTime()
+        && entry.deleteAt?.getTime() === current.deleteAt?.getTime();
+    });
+    if (!unchanged) {
+      activeNotices = notices;
+      renderNoticeTrack();
+    }
+    refreshCountdownsAndPruneExpired();
+    if (!countdownIntervalId && activeNotices.some((entry) => entry.countdownTarget)) {
+      countdownIntervalId = window.setInterval(refreshCountdownsAndPruneExpired, 1000);
+    }
+  });
 }
-

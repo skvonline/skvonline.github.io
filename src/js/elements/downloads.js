@@ -5,7 +5,7 @@
 
 async function loadDownloadEntries() {
   try {
-    const response = await fetch('../src/data/downloads.json');
+    const response = await fetch('/src/data/downloads.json');
     const entries = response.ok ? await response.json() : [];
     return Array.isArray(entries)
       ? entries.filter((entry) => entry && typeof entry.title === 'string' && entry.title && typeof entry.file === 'string' && entry.file)
@@ -24,6 +24,7 @@ function getDownloadPageLink(id) {
 }
 
 function createDownloadCard(entry) {
+  const fileUrl = new URL(entry.file, new URL('/', window.location.href)).href;
   const fileName = entry.file.split('/').pop() || '';
   const fileExtension = fileName.includes('.') ? fileName.split('.').pop().toUpperCase() : 'DATEI';
   const description = entry.description ? `<p>${entry.description}</p>` : '';
@@ -39,7 +40,7 @@ function createDownloadCard(entry) {
     </div>
     <div class="download-card__footer">
       <p class="download-card__filename">${escapeHtml(fileName)}</p>
-      <a class="btn download-card__action" href="${escapeHtml(getDownloadUrl(entry.file))}" download>
+      <a class="btn download-card__action" href="${escapeHtml(fileUrl)}" download>
         <span>${escapeHtml(label)}</span>
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path d="M12 3.75a.75.75 0 0 1 .75.75v9.69l2.72-2.72a.75.75 0 1 1 1.06 1.06l-4 4a.75.75 0 0 1-1.06 0l-4-4a.75.75 0 1 1 1.06-1.06l2.72 2.72V4.5a.75.75 0 0 1 .75-.75ZM5.5 18.25a.75.75 0 0 1 .75.75v.25c0 .14.11.25.25.25h11a.25.25 0 0 0 .25-.25V19a.75.75 0 0 1 1.5 0v.25A1.75 1.75 0 0 1 17.5 21h-11A1.75 1.75 0 0 1 4.75 19.25V19a.75.75 0 0 1 .75-.75Z"/>
@@ -92,7 +93,7 @@ async function loadEventDownloads(container, ids) {
   if (!container || !Array.isArray(ids) || !ids.length) return [];
 
   const entries = await loadDownloadEntries();
-  const selected = [...new Set(ids)].map((id) => entries.find((entry) => entry.id === id)).filter(Boolean);
+  const selected = getEventDownloadEntries(entries, ids);
   if (!selected.length) return [];
 
   container.innerHTML = `<section class="card" aria-labelledby="event-downloads-title">
@@ -101,4 +102,9 @@ async function loadEventDownloads(container, ids) {
   </section>`;
   container.querySelector('.grid').append(...selected.map(createDownloadCard));
   return selected;
+}
+
+function getEventDownloadEntries(entries, ids) {
+  if (!Array.isArray(ids)) return [];
+  return [...new Set(ids)].map((id) => entries.find((entry) => entry.id === id)).filter(Boolean);
 }

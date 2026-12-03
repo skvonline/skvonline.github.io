@@ -179,6 +179,10 @@
     margin-top: 0;
 }
 
+.event-card .event-calendar-link {
+    background: var(--skv-primary);
+}
+
 .event-share-button {
     border: none;
 }

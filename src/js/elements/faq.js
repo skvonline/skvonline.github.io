@@ -3,7 +3,7 @@
  * Lädt FAQ-Daten, rendert Fragen und Antworten und steuert Suche, Filterung und Trefferstatus.
  */
 
-async function loadTicketDates(container, source, now = Date.now()) {
+async function loadTicketDates(container, source, signal) {
   if (!container) return;
 
   try {
@@ -12,8 +12,8 @@ async function loadTicketDates(container, source, now = Date.now()) {
     const data = await response.json();
     const publishAt = Date.parse(data.publishAt);
     const deleteAt = Date.parse(data.deleteAt);
-    if (!Number.isFinite(publishAt) || !Number.isFinite(deleteAt) || now < publishAt || now >= deleteAt) return;
-    if (!Array.isArray(data.steps) || !data.steps.length) return;
+    if (!Number.isFinite(publishAt) || !Number.isFinite(deleteAt)) return;
+    if (!Array.isArray(data.steps) || !data.steps.length || signal?.aborted) return;
 
     const steps = data.steps.map((step, index) => {
       const dates = step.dates.map((date) => (
@@ -28,11 +28,19 @@ async function loadTicketDates(container, source, now = Date.now()) {
         ${schedule}
       </article>`;
     });
-    container.innerHTML = `<section class="ticket-dates" aria-labelledby="ticket-dates-title">
+    const markup = `<section class="ticket-dates" aria-labelledby="ticket-dates-title">
       <h2 id="ticket-dates-title">Aktuelle Termine zum Kartenverkauf</h2>
       <div class="ticket-dates-list">${steps.join('')}</div>
       ${data.location ? `<p class="ticket-dates-location">${escapeHtml(data.location)}</p>` : ''}
     </section>`;
+    let wasVisible;
+    renderOnDevTimeChange(() => {
+      const now = Date.now();
+      const visible = now >= publishAt && now < deleteAt;
+      if (visible === wasVisible) return;
+      wasVisible = visible;
+      container.innerHTML = visible ? markup : '';
+    }, signal);
   } catch {
     // Die Seite bleibt auch ohne den optionalen Terminblock nutzbar.
   }

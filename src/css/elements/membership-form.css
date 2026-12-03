@@ -1,0 +1,86 @@
+.membership-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+    padding-block: clamp(1rem, 4vw, 3rem);
+}
+
+.membership-intro,
+.membership-intro h1,
+.membership-intro p,
+.membership-form,
+.membership-form p {
+    text-align: left;
+}
+
+.membership-intro h1 {
+    margin: 0;
+    color: var(--skv-dark);
+    font-size: clamp(2.5rem, 5vw, 4.25rem);
+    line-height: 1.05;
+}
+
+.membership-intro p,
+.membership-form p {
+    line-height: 1.55;
+}
+
+.membership-intro a,
+.membership-form a {
+    color: var(--skv-primary);
+    text-decoration: underline;
+}
+
+.membership-form {
+    display: grid;
+    gap: 0.5rem;
+    padding: clamp(1.25rem, 4vw, 2rem);
+}
+
+.membership-form label {
+    font-weight: 700;
+}
+
+.membership-form label span {
+    font-weight: 400;
+}
+
+.membership-form :is(input, select, textarea) {
+    width: 100%;
+    margin-bottom: 0.65rem;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--skv-overlay);
+    border-radius: 8px;
+    background: var(--skv-light);
+    color: inherit;
+    font: inherit;
+}
+
+.membership-form textarea {
+    resize: vertical;
+}
+
+.membership-form :focus-visible {
+    outline: 2px solid var(--skv-primary);
+    outline-offset: 2px;
+}
+
+.membership-form p {
+    margin: 0 0 0.5rem;
+}
+
+.membership-form .btn {
+    justify-self: start;
+}
+
+.membership-form .btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+@media (max-width: 720px) {
+    .membership-layout {
+        grid-template-columns: 1fr;
+    }
+}

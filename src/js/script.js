@@ -5,6 +5,53 @@
  */
 
 (function () {
+  const ready = new Promise((resolve) => {
+    if (document.readyState !== 'loading') resolve();
+    else document.addEventListener('DOMContentLoaded', resolve, { once: true });
+  });
+
+  const pageUrl = new URL(window.location.href);
+  if (pageUrl.searchParams.get('mode') === 'dev' && !window.SKV_DEV_PREVIEW) {
+    const gate = document.createElement('style');
+    gate.textContent = 'html { visibility: hidden !important; }';
+    document.head.append(gate);
+
+    async function startPreview() {
+      if (!navigator.serviceWorker) {
+        throw new Error('Die Dev-Vorschau benötigt einen Browser mit Service-Worker-Unterstützung über HTTPS.');
+      }
+
+      let timeout;
+      try {
+        await Promise.race([
+          navigator.serviceWorker.register('/dev-preview-worker.js').then(() => navigator.serviceWorker.ready),
+          new Promise((_, reject) => {
+            timeout = setTimeout(() => reject(new Error('Zeitüberschreitung beim Start der Dev-Vorschau.')), 10000);
+          }),
+        ]);
+      } finally {
+        clearTimeout(timeout);
+      }
+      window.location.reload();
+    }
+
+    startPreview().catch(async (error) => {
+      await ready;
+      const message = document.createElement('p');
+      message.setAttribute('role', 'alert');
+      message.textContent = error.message;
+      pageUrl.searchParams.delete('mode');
+      pageUrl.searchParams.delete('branch');
+      const link = document.createElement('a');
+      link.href = pageUrl.href;
+      link.textContent = 'Zur Live-Seite';
+      document.title = 'Dev-Vorschau nicht verfügbar';
+      document.body.replaceChildren(message, link);
+      gate.remove();
+    });
+    return;
+  }
+
   const elementScripts = [
     'core.js',
     'header.js',
@@ -28,10 +75,6 @@
   const currentScript = document.currentScript;
   const scriptUrl = currentScript?.src || window.location.href;
   const baseUrl = new URL('./elements/', scriptUrl);
-  const ready = new Promise((resolve) => {
-    if (document.readyState !== 'loading') resolve();
-    else document.addEventListener('DOMContentLoaded', resolve, { once: true });
-  });
 
   async function wartungsmodusAktiv() {
     // Die ContentManager-Vorschau läuft in einem srcdoc-Iframe.

@@ -32,7 +32,6 @@ async function loadNarrengipfelContent() {
     if (!response.ok) throw new Error('Narrengipfel-Inhalte konnten nicht geladen werden.');
     const content = await response.json();
     const next = content.next;
-    const showNext = Boolean(next) && isVisibleByWindow(next);
     const date = next?.date ? new Date(`${next.date}T12:00:00`) : null;
     fill(main, {
       ...content,
@@ -44,8 +43,13 @@ async function loadNarrengipfelContent() {
     main.querySelectorAll('[data-mail]').forEach(link => {
       link.href = `mailto:${content.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`;
     });
-    main.querySelector('[data-next]').hidden = !showNext;
-    main.querySelector('[data-join]').hidden = showNext;
+    const nextSection = main.querySelector('[data-next]');
+    const joinSection = main.querySelector('[data-join]');
+    renderOnDevTimeChange(() => {
+      const showNext = Boolean(next) && isVisibleByWindow(next);
+      nextSection.hidden = !showNext;
+      joinSection.hidden = showNext;
+    });
     const details = main.querySelector('[data-details]');
     details.hidden = !next?.detailsUrl;
     if (next?.detailsUrl) details.href = asset(next.detailsUrl);

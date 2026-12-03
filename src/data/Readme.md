@@ -1320,7 +1320,8 @@ zweimal vorkommt, berechnet der Debug-Modus die Dauer ab dem ersten Vorkommen.
 
 1. Im ContentManager unter **Wartungsmodus der Website** den Modus einschalten
    und den Commit-Dialog mit dem GitHub-Token abschließen. Der Schalter schreibt
-   die Statusdatei auf `main`. Besucher sehen die Änderung nach dem Deployment.
+   die Statusdatei auf den ausgewählten **Ziel-Branch (Commit)**. Besucher
+   sehen die Änderung, sobald dieser Stand auf der Live-Website bereitgestellt ist.
 2. Nach der Korrektur die betroffene Seite mit `?mode=debug` öffnen. Wenn die
    Adresse schon URL-Parameter enthält, `&mode=debug` anhängen. Der Debug-Modus
    bleibt beim Weiterklicken im selben Tab aktiv. Bei aktiver Wartung zeigt er
@@ -1331,3 +1332,31 @@ zweimal vorkommt, berechnet der Debug-Modus die Dauer ab dem ersten Vorkommen.
 
 Der Debug-Parameter ist öffentlich nutzbar. Ohne JavaScript oder bei einem
 fehlgeschlagenen Statusabruf zeigt die Website die reguläre Seite.
+
+### Branch-Vorschau mit dem Dev-Modus
+
+Die Seite mit `?mode=dev` öffnen. Die Kachel zeigt **Branch Produktion**.
+Im Kachelmenü lässt sich ein zu GitHub gepushter Branch auswählen und die Kachel
+unten links oder unten rechts platzieren. Als Direktlink funktioniert weiterhin
+`https://www.skvonline.de/faq/?mode=dev&branch=dev-narrengipfel`.
+Die Vorschau benötigt JavaScript und einen Browser mit Service-Worker-Unterstützung
+über HTTPS. Beim ersten Aufruf lädt der Browser die Seite nach der Aktivierung
+des Service Workers automatisch neu.
+
+Die Adresse bleibt auf `www.skvonline.de`. Der Service Worker lädt HTML,
+Skripte, Styles, Bilder und Daten aus dem ausgewählten Branch. Interne Seitenlinks
+übernehmen die aktiven Dev-Parameter beim Weiterklicken. Das gilt auch für
+Dateilinks und Downloads. Fehlt eine Datei im gewählten Branch, liefert die
+Vorschau HTTP 404.
+**Dev-Modus beenden** entfernt die Dev-Parameter und öffnet
+dieselbe Unterseite in der Live-Version.
+Die Parameter sind öffentlich nutzbar und stellen keinen Zugriffsschutz dar.
+
+Mit **Zeitreise** lässt sich ein lokales Datum mit Uhrzeit einstellen. Die
+Testuhr kann angehalten werden oder mit 1×, 10×, 60× oder 3600× laufen.
+**Zeitreise übernehmen** setzt die Testzeit sofort. Die eingeklappte Kachel
+zeigt die Testzeit an. Ereignisse, News, Header-Hinweise und Kartenverkauf
+aktualisieren sich beim Wechsel zur nächsten Testminute direkt auf der Seite.
+**Inhalte aktualisieren** löst das Update manuell aus. Ältere Branches
+benötigen die aktualisierten Seitenskripte für diese Teilaktualisierung.
+**Echtzeit** setzt die Testuhr zurück. Die Einstellungen gelten im aktuellen Tab.

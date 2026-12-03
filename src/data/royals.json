@@ -254,6 +254,11 @@
   {
     "session": "35. Session",
     "year": "2013/2014",
+    "image": {
+      "src": "./src/img/verein/prinzenpaare/pp1314.jpeg",
+      "ki": false,
+      "teilweiseKi": false
+    },
     "adultPair": [
       {
         "prince": "David I.",
