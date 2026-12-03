@@ -63,7 +63,6 @@ function showDevPreview() {
   const branch = page.searchParams.get('branch') || '';
   const clockKey = 'skv-dev-clock';
   const positionKey = 'skv-dev-position';
-  const menuKey = 'skv-dev-menu-after-refresh';
   const realDate = Date;
   const speeds = [0, 1, 10, 60, 3600];
 
@@ -91,13 +90,11 @@ function showDevPreview() {
     return clock ? clock.time + (realDate.now() - clock.started) * clock.speed : realDate.now();
   }
 
-  if (clock) {
-    window.Date = new Proxy(realDate, {
-      apply: () => new realDate(virtualNow()).toString(),
-      construct: (target, args, newTarget) => Reflect.construct(target, args.length ? args : [virtualNow()], newTarget),
-      get: (target, name, receiver) => name === 'now' ? virtualNow : Reflect.get(target, name, receiver),
-    });
-  }
+  window.Date = new Proxy(realDate, {
+    apply: () => new realDate(virtualNow()).toString(),
+    construct: (target, args, newTarget) => Reflect.construct(target, args.length ? args : [virtualNow()], newTarget),
+    get: (target, name, receiver) => name === 'now' ? virtualNow : Reflect.get(target, name, receiver),
+  });
 
   function keepPreview(event) {
     const link = event.target.closest?.('a[href]');
@@ -153,7 +150,9 @@ function showDevPreview() {
         summary::after { content: ''; flex: none; margin-left: auto; width: .42rem; height: .42rem;
                          border: solid #b2c1dc; border-width: 0 2px 2px 0; transform: rotate(45deg); }
         details[open] summary::after { transform: rotate(225deg); }
-        #branch-name { color: #becbe3; overflow-wrap: anywhere; }
+        #branch-name { display: block; color: #becbe3; overflow-wrap: anywhere; }
+        #summary-time { display: block; color: #b0d7ff; font-variant-numeric: tabular-nums; }
+        #summary-time[hidden] { display: none; }
         .panel { display: grid; gap: .85rem; padding: 1rem; border-top: 1px solid #354560; }
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: .65rem; }
         label { display: grid; gap: .3rem; min-width: 0; color: #d3ddf0; }
@@ -178,7 +177,7 @@ function showDevPreview() {
         output:empty, [role="status"]:empty { display: none; }
       </style>
       <details>
-        <summary><strong>Dev-Modus</strong><span id="branch-name"></span></summary>
+        <summary><span><strong>Dev-Modus</strong><span id="branch-name"></span><time id="summary-time" hidden></time></span></summary>
         <div class="panel">
           <div class="grid">
             <label>Branch <select id="branch"><option value="">Produktion</option></select></label>
@@ -199,7 +198,7 @@ function showDevPreview() {
             <div class="actions">
               <button type="button" id="apply">Zeitreise übernehmen</button>
               <button type="button" id="reset">Echtzeit</button>
-              <button type="button" id="refresh">Neu laden</button>
+              <button type="button" id="refresh">Inhalte aktualisieren</button>
             </div>
           </fieldset>
           <p role="status"></p>
@@ -213,10 +212,8 @@ function showDevPreview() {
     const speed = shadow.querySelector('#speed');
     const current = shadow.querySelector('#current');
     const status = shadow.querySelector('[role="status"]');
-    let restoredMenu;
-    try { restoredMenu = JSON.parse(readSetting(menuKey)); } catch { restoredMenu = null; }
-    saveSetting(menuKey, null);
-    shadow.querySelector('#branch-name').textContent = `${branch || 'Produktion'}${clock ? ' · Zeitreise' : ''}`;
+    const summaryTime = shadow.querySelector('#summary-time');
+    shadow.querySelector('#branch-name').textContent = branch || 'Produktion';
 
     function addBranch(name) {
       const option = document.createElement('option');
@@ -233,9 +230,8 @@ function showDevPreview() {
       if (!details.open) return;
       const date = new realDate(virtualNow());
       const local = new realDate(date.getTime() - date.getTimezoneOffset() * 60000);
-      time.value = restoredMenu?.time ?? local.toISOString().slice(0, 19);
-      speed.value = restoredMenu?.speed ?? String(clock?.speed ?? 1);
-      restoredMenu = null;
+      time.value = local.toISOString().slice(0, 19);
+      speed.value = String(clock?.speed ?? 1);
       if (loadingBranches || loadedBranches) return;
       loadingBranches = true;
       status.textContent = 'Branches werden geladen …';
@@ -274,9 +270,45 @@ function showDevPreview() {
       saveSetting(positionKey, position.value);
     });
 
-    function reloadWithClock(value) {
-      if (saveSetting(clockKey, value)) location.reload();
-      else status.textContent = 'Die Zeitreise kann in diesem Tab nicht gespeichert werden.';
+    let timer;
+    let lastMinute;
+    const minute = 60000;
+    const weekday = new Intl.DateTimeFormat('de-DE', { weekday: 'short' });
+    const fullDate = new Intl.DateTimeFormat('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    const timeFormat = new Intl.DateTimeFormat('de-DE', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+
+    function updateClock(force = false) {
+      clearTimeout(timer);
+      summaryTime.hidden = !clock;
+      const timestamp = virtualNow();
+      const elapsedMinutes = Math.floor(timestamp / minute);
+      if (clock) {
+        const date = new realDate(timestamp);
+        summaryTime.dateTime = date.toISOString();
+        summaryTime.textContent = `${weekday.format(date).replace(/\.$/, '')} ${fullDate.format(date)} ${timeFormat.format(date)}`;
+        current.textContent = `${summaryTime.textContent} · ${clock.speed ? `${clock.speed}×` : 'Angehalten'}`;
+      } else {
+        current.textContent = '';
+      }
+
+      if (force || (clock && lastMinute !== elapsedMinutes)) {
+        lastMinute = elapsedMinutes;
+        window.dispatchEvent(new Event('skv-dev-time-change'));
+      }
+      if (clock?.speed > 0) {
+        const remaining = (elapsedMinutes + 1) * minute - virtualNow();
+        timer = setTimeout(updateClock, Math.max(1, Math.ceil(remaining / clock.speed)));
+      }
+    }
+
+    function changeClock(value) {
+      if (!saveSetting(clockKey, value && JSON.stringify(value))) {
+        status.textContent = 'Die Zeitreise kann in diesem Tab nicht gespeichert werden.';
+        return;
+      }
+      clock = value;
+      status.textContent = '';
+      updateClock(true);
     }
 
     shadow.querySelector('#apply').addEventListener('click', () => {
@@ -285,10 +317,10 @@ function showDevPreview() {
         status.textContent = 'Bitte ein gültiges Datum und eine Uhrzeit eingeben.';
         return;
       }
-      reloadWithClock(JSON.stringify({ time: timestamp, started: realDate.now(), speed: Number(speed.value) }));
+      changeClock({ time: timestamp, started: realDate.now(), speed: Number(speed.value) });
     });
-    shadow.querySelector('#reset').addEventListener('click', () => reloadWithClock(null));
-    shadow.querySelector('#refresh').addEventListener('click', () => location.reload());
+    shadow.querySelector('#reset').addEventListener('click', () => changeClock(null));
+    shadow.querySelector('#refresh').addEventListener('click', () => updateClock(true));
     shadow.querySelector('#exit').addEventListener('click', () => {
       saveSetting(clockKey, null);
       page.searchParams.delete('mode');
@@ -296,40 +328,13 @@ function showDevPreview() {
       location.replace(page.href);
     });
 
-    if (clock) {
-      const updateTime = () => { current.textContent = new realDate(virtualNow()).toLocaleString('de-DE'); };
-      updateTime();
-      setInterval(updateTime, 1000);
-      if (clock.speed > 0) {
-        const minute = 60000;
-        const refreshAt = (Math.floor(virtualNow() / minute) + 1) * minute;
-        let timer;
-        let refreshing = false;
-
-        function scheduleRefresh() {
-          clearTimeout(timer);
-          if (refreshing || document.hidden) return;
-          const remaining = refreshAt - virtualNow();
-          if (remaining > 0) {
-            timer = setTimeout(scheduleRefresh, Math.ceil(remaining / clock.speed));
-            return;
-          }
-
-          refreshing = true;
-          if (details.open) saveSetting(menuKey, JSON.stringify({ time: time.value, speed: speed.value }));
-          location.reload();
-        }
-
-        // Der nächste Seitenaufbau übernimmt auch Minuten, die während des Ladens vergangen sind.
-        if (document.readyState === 'complete') scheduleRefresh();
-        else window.addEventListener('load', scheduleRefresh, { once: true });
-        document.addEventListener('visibilitychange', scheduleRefresh);
-      }
-    }
+    updateClock();
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) updateClock();
+    });
 
     // Außerhalb des Bodys bleibt die Anzeige auch bei aktiver Wartung sichtbar.
     document.documentElement.append(host);
-    if (restoredMenu) details.open = true;
   }
 
   document.addEventListener('DOMContentLoaded', showNotice, { once: true });

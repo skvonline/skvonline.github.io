@@ -150,73 +150,83 @@ async function loadEventDetailContent() {
     eventsRaw = [];
   }
 
-  const now = new Date();
-  const events = (Array.isArray(eventsRaw) ? eventsRaw : [])
-    .filter((event) => getEventDetailQuery(event) && isVisibleByWindow(event, now));
-  const matchingEvent = events.find((event) => getEventSlug(event) === slug);
+  let previousEvents;
+  let renderController;
+  return renderOnDevTimeChange(async () => {
+    const now = new Date();
+    const events = (Array.isArray(eventsRaw) ? eventsRaw : [])
+      .filter((event) => getEventDetailQuery(event) && isVisibleByWindow(event, now));
+    if (sameEntries(previousEvents, events)) return;
+    previousEvents = events;
+    renderController?.abort();
+    renderController = new AbortController();
+    const { signal } = renderController;
+    const matchingEvent = events.find((event) => getEventSlug(event) === slug);
 
-  if (!matchingEvent) {
-    document.title = 'SKV | Veranstaltungsdetails';
-    detailContainer.innerHTML = `<div class="card event-detail-message">
-      <h1>Veranstaltung nicht gefunden</h1>
-      <p>Die gewünschte Veranstaltung wurde nicht gefunden.</p>
-    </div>`;
-    return;
-  }
+    if (!matchingEvent) {
+      document.title = 'SKV | Veranstaltungsdetails';
+      detailContainer.innerHTML = `<div class="card event-detail-message">
+        <h1>Veranstaltung nicht gefunden</h1>
+        <p>Die gewünschte Veranstaltung wurde nicht gefunden.</p>
+      </div>`;
+      return;
+    }
 
-  const title = matchingEvent.title || 'Veranstaltung';
-  document.title = `SKV | ${matchingEvent.title || 'Veranstaltungsdetails'}`;
+    const title = matchingEvent.title || 'Veranstaltung';
+    document.title = `SKV | ${matchingEvent.title || 'Veranstaltungsdetails'}`;
 
-  const detailImage = normalizeImage(matchingEvent.image);
-  detailImage.src = normalizeImagePathForSubpage(detailImage.src);
-  const imageMarkup = createImageMarkup(detailImage, '', 'event-detail-image', { pathPrefix: '../' });
-  const eventDate = parseEventDateForShare(matchingEvent.date);
-  const facts = getEventFacts(matchingEvent);
-  const factsMarkup = facts.length ? `
-    <section class="card event-detail-facts" aria-labelledby="event-detail-facts-title">
-      <h2 id="event-detail-facts-title">Auf einen Blick</h2>
-      <dl>
-        ${facts.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}
-      </dl>
-    </section>` : '';
-  const descriptionMarkup = getEventDescriptionMarkup(matchingEvent);
-  const ticketDatesMarkup = matchingEvent.showTicketDates === true ? '<div id="event-ticket-dates"></div>' : '';
-  const downloadsMarkup = Array.isArray(matchingEvent.downloadIds) && matchingEvent.downloadIds.length
-    ? '<div id="event-downloads"></div>'
-    : '';
-  const eventLinksMarkup = getNewsLinksMarkup(matchingEvent);
+    const detailImage = normalizeImage(matchingEvent.image);
+    detailImage.src = normalizeImagePathForSubpage(detailImage.src);
+    const imageMarkup = createImageMarkup(detailImage, '', 'event-detail-image', { pathPrefix: '../' });
+    const eventDate = parseEventDateForShare(matchingEvent.date);
+    const facts = getEventFacts(matchingEvent);
+    const factsMarkup = facts.length ? `
+      <section class="card event-detail-facts" aria-labelledby="event-detail-facts-title">
+        <h2 id="event-detail-facts-title">Auf einen Blick</h2>
+        <dl>
+          ${facts.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}
+        </dl>
+      </section>` : '';
+    const descriptionMarkup = getEventDescriptionMarkup(matchingEvent);
+    const ticketDatesMarkup = matchingEvent.showTicketDates === true ? '<div id="event-ticket-dates"></div>' : '';
+    const downloadsMarkup = Array.isArray(matchingEvent.downloadIds) && matchingEvent.downloadIds.length
+      ? '<div id="event-downloads"></div>'
+      : '';
+    const eventLinksMarkup = getNewsLinksMarkup(matchingEvent);
 
-  detailContainer.innerHTML = `
-    <article aria-labelledby="event-detail-title">
-      <div class="section-blue event-detail-hero">
-        ${getEventSoldOutMarkup(matchingEvent)}
-        <div class="event-detail-intro">
-          ${eventDate ? `<time class="news-date event-detail-date" datetime="${eventDate}">${matchingEvent.date}</time>` : ''}
-          <h1 id="event-detail-title">${title}</h1>
-          <div class="event-card-actions event-detail-actions">
-            ${eventLinksMarkup}
-            ${getEventShareButtonMarkup(matchingEvent)}
+    detailContainer.innerHTML = `
+      <article aria-labelledby="event-detail-title">
+        <div class="section-blue event-detail-hero">
+          ${getEventSoldOutMarkup(matchingEvent)}
+          <div class="event-detail-intro">
+            ${eventDate ? `<time class="news-date event-detail-date" datetime="${eventDate}">${matchingEvent.date}</time>` : ''}
+            <h1 id="event-detail-title">${title}</h1>
+            <div class="event-card-actions event-detail-actions">
+              ${eventLinksMarkup}
+              ${getEventShareButtonMarkup(matchingEvent)}
+            </div>
           </div>
+          ${imageMarkup ? `<div class="event-detail-media">${imageMarkup}</div>` : ''}
         </div>
-        ${imageMarkup ? `<div class="event-detail-media">${imageMarkup}</div>` : ''}
-      </div>
-      ${factsMarkup || downloadsMarkup || descriptionMarkup || ticketDatesMarkup ? `
-        <div class="event-detail-body">
-          ${factsMarkup}
-          ${descriptionMarkup || ticketDatesMarkup ? `
-            <div class="event-detail-main">${descriptionMarkup}${ticketDatesMarkup}</div>
-          ` : ''}
-          ${downloadsMarkup}
-        </div>
-      ` : ''}
-    </article>
-    ${getEventNavigationMarkup(events, matchingEvent)}
-  `;
-  setupEventShareButtons();
-  const ticketDates = loadTicketDates(document.getElementById('event-ticket-dates'), '../src/data/ticket-dates.json', now);
-  const downloads = await loadEventDownloads(document.getElementById('event-downloads'), matchingEvent.downloadIds);
-  detailContainer.querySelector('.event-share-button').insertAdjacentHTML(
-    'beforebegin', getEventCalendarLink(matchingEvent, downloads),
-  );
-  await ticketDates;
+        ${factsMarkup || downloadsMarkup || descriptionMarkup || ticketDatesMarkup ? `
+          <div class="event-detail-body">
+            ${factsMarkup}
+            ${descriptionMarkup || ticketDatesMarkup ? `
+              <div class="event-detail-main">${descriptionMarkup}${ticketDatesMarkup}</div>
+            ` : ''}
+            ${downloadsMarkup}
+          </div>
+        ` : ''}
+      </article>
+      ${getEventNavigationMarkup(events, matchingEvent)}
+    `;
+    setupEventShareButtons();
+    const ticketDates = loadTicketDates(document.getElementById('event-ticket-dates'), '../src/data/ticket-dates.json', signal);
+    const downloads = await loadEventDownloads(document.getElementById('event-downloads'), matchingEvent.downloadIds);
+    if (signal.aborted) return;
+    detailContainer.querySelector('.event-share-button').insertAdjacentHTML(
+      'beforebegin', getEventCalendarLink(matchingEvent, downloads),
+    );
+    await ticketDates;
+  });
 }

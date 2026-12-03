@@ -1354,11 +1354,9 @@ Die Parameter sind öffentlich nutzbar und stellen keinen Zugriffsschutz dar.
 
 Mit **Zeitreise** lässt sich ein lokales Datum mit Uhrzeit einstellen. Die
 Testuhr kann angehalten werden oder mit 1×, 10×, 60× oder 3600× laufen.
-**Zeitreise übernehmen** lädt die Seite mit der neuen Testzeit. Laufende
-Countdowns nutzen die Testuhr direkt. Für Inhalte, die beim Seitenaufbau
-gefiltert werden, gibt es **Neu laden**. Die Vorschau aktualisiert sich beim Wechsel zur
-nächsten Minute der Testuhr. Bei angehaltener Uhr gibt es keine automatischen
-Updates. Ein geöffnetes Menü und die Eingaben bleiben beim Neuladen erhalten.
-Minuten, die während eines Ladevorgangs oder im Hintergrund verstreichen,
-werden beim nächsten Seitenaufbau zusammengefasst.
+**Zeitreise übernehmen** setzt die Testzeit sofort. Die eingeklappte Kachel
+zeigt die Testzeit an. Ereignisse, News, Header-Hinweise und Kartenverkauf
+aktualisieren sich beim Wechsel zur nächsten Testminute direkt auf der Seite.
+**Inhalte aktualisieren** löst das Update manuell aus. Ältere Branches
+benötigen die aktualisierten Seitenskripte für diese Teilaktualisierung.
 **Echtzeit** setzt die Testuhr zurück. Die Einstellungen gelten im aktuellen Tab.
