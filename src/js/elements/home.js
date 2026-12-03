@@ -12,6 +12,9 @@ async function loadHomeContent() {
     fetch('./src/data/royals.json').then((r) => r.json()),
     fetch('./src/data/gallerys/sponsors.json').then((r) => r.json()),
   ]);
+  const downloadEntries = Array.isArray(eventsRaw) && eventsRaw.some((event) => Array.isArray(event.downloadIds) && event.downloadIds.length)
+    ? await loadDownloadEntries()
+    : [];
   let previousEvents;
   renderOnDevTimeChange(() => {
     const events = Array.isArray(eventsRaw) ? eventsRaw.filter((entry) => isVisibleByWindow(entry)) : [];
@@ -58,6 +61,7 @@ async function loadHomeContent() {
               ${getEventDetailsMarkup(event)}
               <div class="event-card-actions">
                 ${getNewsLinksMarkup(event)}
+                ${getEventCalendarLink(event, getEventDownloadEntries(downloadEntries, event.downloadIds))}
                 ${getEventShareButtonMarkup(event)}
               </div>
             </div>

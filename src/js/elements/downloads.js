@@ -5,7 +5,7 @@
 
 async function loadDownloadEntries() {
   try {
-    const response = await fetch('../src/data/downloads.json');
+    const response = await fetch('/src/data/downloads.json');
     const entries = response.ok ? await response.json() : [];
     return Array.isArray(entries)
       ? entries.filter((entry) => entry && typeof entry.title === 'string' && entry.title && typeof entry.file === 'string' && entry.file)
@@ -93,7 +93,7 @@ async function loadEventDownloads(container, ids) {
   if (!container || !Array.isArray(ids) || !ids.length) return [];
 
   const entries = await loadDownloadEntries();
-  const selected = [...new Set(ids)].map((id) => entries.find((entry) => entry.id === id)).filter(Boolean);
+  const selected = getEventDownloadEntries(entries, ids);
   if (!selected.length) return [];
 
   container.innerHTML = `<section class="card" aria-labelledby="event-downloads-title">
@@ -102,4 +102,9 @@ async function loadEventDownloads(container, ids) {
   </section>`;
   container.querySelector('.grid').append(...selected.map(createDownloadCard));
   return selected;
+}
+
+function getEventDownloadEntries(entries, ids) {
+  if (!Array.isArray(ids)) return [];
+  return [...new Set(ids)].map((id) => entries.find((entry) => entry.id === id)).filter(Boolean);
 }
