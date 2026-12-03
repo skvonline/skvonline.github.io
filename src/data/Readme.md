@@ -1356,8 +1356,9 @@ Mit **Zeitreise** lässt sich ein lokales Datum mit Uhrzeit einstellen. Die
 Testuhr kann angehalten werden oder mit 1×, 10×, 60× oder 3600× laufen.
 **Zeitreise übernehmen** lädt die Seite mit der neuen Testzeit. Laufende
 Countdowns nutzen die Testuhr direkt. Für Inhalte, die beim Seitenaufbau
-gefiltert werden, gibt es **Inhalte neu laden**. Während der Zeitreise lädt ein
-sichtbarer Tab einmal pro Minute neu. Ein geöffnetes Menü und die Eingaben
-bleiben dabei erhalten. Ist der Tab im Hintergrund, wird eine fällige
-Aktualisierung beim Zurückwechseln nachgeholt.
+gefiltert werden, gibt es **Neu laden**. Die Vorschau aktualisiert sich beim Wechsel zur
+nächsten Minute der Testuhr. Bei angehaltener Uhr gibt es keine automatischen
+Updates. Ein geöffnetes Menü und die Eingaben bleiben beim Neuladen erhalten.
+Minuten, die während eines Ladevorgangs oder im Hintergrund verstreichen,
+werden beim nächsten Seitenaufbau zusammengefasst.
 **Echtzeit** setzt die Testuhr zurück. Die Einstellungen gelten im aktuellen Tab.

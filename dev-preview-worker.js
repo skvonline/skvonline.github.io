@@ -139,43 +139,72 @@ function showDevPreview() {
     const shadow = host.attachShadow({ mode: 'open' });
     shadow.innerHTML = `
       <style>
-        :host { position: fixed; bottom: 1rem; left: 1rem; z-index: 2147483647;
-                box-sizing: border-box; width: max-content; max-width: calc(100vw - 2rem);
-                max-height: calc(100dvh - 2rem); overflow: auto; background: #14264d;
-                color: white; border-radius: .75rem; padding: .75rem;
-                box-shadow: 0 .25rem 1rem #14264d40; font: .9rem/1.4 system-ui, sans-serif; }
+        :host { position: fixed; inset: auto auto 1rem 1rem; z-index: 2147483647;
+                max-width: calc(100vw - 2rem); color: #ecf2ff; color-scheme: dark;
+                font: .875rem/1.45 system-ui, sans-serif; }
         :host([data-side="right"]) { left: auto; right: 1rem; }
-        summary { cursor: pointer; font-weight: 700; overflow-wrap: anywhere; max-width: 24rem; }
-        label { display: grid; gap: .25rem; margin-top: .6rem; }
-        fieldset { margin: .75rem 0; border: 1px solid #aebbd7; border-radius: .4rem; }
+        details { box-sizing: border-box; max-height: calc(100dvh - 2rem); overflow: auto;
+                  background: #101b31; border: 1px solid #354560; border-radius: 1rem;
+                  box-shadow: 0 .75rem 2rem #05132960; }
+        details[open] { width: min(25rem, calc(100vw - 2rem)); }
+        summary { display: flex; align-items: center; gap: .55rem; padding: .8rem 1rem;
+                  cursor: pointer; list-style: none; }
+        summary::-webkit-details-marker { display: none; }
+        summary::after { content: ''; flex: none; margin-left: auto; width: .42rem; height: .42rem;
+                         border: solid #b2c1dc; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+        details[open] summary::after { transform: rotate(225deg); }
+        #branch-name { color: #becbe3; overflow-wrap: anywhere; }
+        .panel { display: grid; gap: .85rem; padding: 1rem; border-top: 1px solid #354560; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: .65rem; }
+        label { display: grid; gap: .3rem; min-width: 0; color: #d3ddf0; }
+        fieldset { display: grid; gap: .65rem; min-width: 0; margin: 0; padding: .7rem;
+                   border: 1px solid #354560; border-radius: .65rem; }
+        legend { padding-inline: .35rem; font-weight: 700; }
         button, select, input { box-sizing: border-box; font: inherit; max-width: 100%; }
-        button { padding: .35rem .55rem; margin-top: .35rem; border: 0; border-radius: .4rem;
-                 background: white; color: #14264d; cursor: pointer; }
-        output { display: block; margin-top: .35rem; }
-        [role="status"]:empty { display: none; }
+        select, input { width: 100%; min-width: 0; padding: .45rem; color: inherit;
+                        background: #192941; border: 1px solid #536585; border-radius: .4rem; }
+        button { padding: .45rem .65rem; color: #ecf2ff; background: #243653;
+                 border: 1px solid #536585; border-radius: .4rem; cursor: pointer; }
+        button:hover { background: #32486b; }
+        button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible {
+          outline: 2px solid #91caff; outline-offset: -2px;
+        }
+        #apply { color: #122541; background: #b0d7ff; border-color: #b0d7ff; font-weight: 650; }
+        #apply:hover { background: #d4e9ff; }
+        #exit { justify-self: end; }
+        .actions { display: flex; flex-wrap: wrap; gap: .45rem; }
+        output { font-variant-numeric: tabular-nums; color: #b0d7ff; }
+        [role="status"] { margin: 0; color: #d3ddf0; }
+        output:empty, [role="status"]:empty { display: none; }
       </style>
       <details>
-        <summary></summary>
-        <label>Branch <select id="branch"><option value="">Produktion</option></select></label>
-        <label>Kachelposition
-          <select id="position"><option value="left">Unten links</option><option value="right">Unten rechts</option></select>
-        </label>
-        <fieldset>
-          <legend>Zeitreise</legend>
-          <label>Datum und Uhrzeit (lokal) <input id="time" type="datetime-local" step="1"></label>
-          <label>Geschwindigkeit
-            <select id="speed">
-              <option value="0">Anhalten</option><option value="1">1×</option><option value="10">10×</option>
-              <option value="60">60×</option><option value="3600">3600×</option>
-            </select>
-          </label>
-          <button type="button" id="apply">Zeitreise übernehmen</button>
-          <button type="button" id="reset">Echtzeit</button>
-          <button type="button" id="refresh">Inhalte neu laden</button>
-          <output id="current" aria-live="off"></output>
-        </fieldset>
-        <p role="status"></p>
-        <button type="button" id="exit">Dev-Modus beenden</button>
+        <summary><strong>Dev-Modus</strong><span id="branch-name"></span></summary>
+        <div class="panel">
+          <div class="grid">
+            <label>Branch <select id="branch"><option value="">Produktion</option></select></label>
+            <label>Kachelposition
+              <select id="position"><option value="left">Unten links</option><option value="right">Unten rechts</option></select>
+            </label>
+          </div>
+          <fieldset>
+            <legend>Zeitreise</legend>
+            <output id="current" aria-live="off"></output>
+            <label>Datum und Uhrzeit (lokal) <input id="time" type="datetime-local" step="1"></label>
+            <label>Geschwindigkeit
+              <select id="speed">
+                <option value="0">Anhalten</option><option value="1">1×</option><option value="10">10×</option>
+                <option value="60">60×</option><option value="3600">3600×</option>
+              </select>
+            </label>
+            <div class="actions">
+              <button type="button" id="apply">Zeitreise übernehmen</button>
+              <button type="button" id="reset">Echtzeit</button>
+              <button type="button" id="refresh">Neu laden</button>
+            </div>
+          </fieldset>
+          <p role="status"></p>
+          <button type="button" id="exit">Dev-Modus beenden</button>
+        </div>
       </details>`;
     const details = shadow.querySelector('details');
     const branches = shadow.querySelector('#branch');
@@ -187,7 +216,7 @@ function showDevPreview() {
     let restoredMenu;
     try { restoredMenu = JSON.parse(readSetting(menuKey)); } catch { restoredMenu = null; }
     saveSetting(menuKey, null);
-    shadow.querySelector('summary').textContent = `Dev-Modus · Branch ${branch || 'Produktion'}${clock ? ' · Zeitreise' : ''}`;
+    shadow.querySelector('#branch-name').textContent = `${branch || 'Produktion'}${clock ? ' · Zeitreise' : ''}`;
 
     function addBranch(name) {
       const option = document.createElement('option');
@@ -271,16 +300,31 @@ function showDevPreview() {
       const updateTime = () => { current.textContent = new realDate(virtualNow()).toLocaleString('de-DE'); };
       updateTime();
       setInterval(updateTime, 1000);
-      const refreshAt = realDate.now() + 60000;
-      let refreshing = false;
-      function refreshPreview() {
-        if (refreshing || document.hidden || realDate.now() < refreshAt) return;
-        refreshing = true;
-        if (details.open) saveSetting(menuKey, JSON.stringify({ time: time.value, speed: speed.value }));
-        location.reload();
+      if (clock.speed > 0) {
+        const minute = 60000;
+        const refreshAt = (Math.floor(virtualNow() / minute) + 1) * minute;
+        let timer;
+        let refreshing = false;
+
+        function scheduleRefresh() {
+          clearTimeout(timer);
+          if (refreshing || document.hidden) return;
+          const remaining = refreshAt - virtualNow();
+          if (remaining > 0) {
+            timer = setTimeout(scheduleRefresh, Math.ceil(remaining / clock.speed));
+            return;
+          }
+
+          refreshing = true;
+          if (details.open) saveSetting(menuKey, JSON.stringify({ time: time.value, speed: speed.value }));
+          location.reload();
+        }
+
+        // Der nächste Seitenaufbau übernimmt auch Minuten, die während des Ladens vergangen sind.
+        if (document.readyState === 'complete') scheduleRefresh();
+        else window.addEventListener('load', scheduleRefresh, { once: true });
+        document.addEventListener('visibilitychange', scheduleRefresh);
       }
-      setInterval(refreshPreview, 60000);
-      document.addEventListener('visibilitychange', refreshPreview);
     }
 
     // Außerhalb des Bodys bleibt die Anzeige auch bei aktiver Wartung sichtbar.
