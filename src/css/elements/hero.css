@@ -11,6 +11,7 @@
     text-align: center;
     color: #fff;
     isolation: isolate;
+    overflow: hidden;
 }
 
 .hero::after {
@@ -36,7 +37,6 @@
     height: 100%;
     max-width: none;
     opacity: 0;
-    transition: opacity 0.8s ease;
 }
 
 .hero-slide {
@@ -89,6 +89,47 @@
     padding-block: clamp(3rem, 8vw, 6rem);
 }
 
+.hero-controls:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-self: end;
+    max-width: 92vw;
+    margin-bottom: 0.5rem;
+}
+
+.hero-controls button {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.hero-controls button::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    box-shadow: 0 1px 5px var(--skv-dark);
+}
+
+.hero-controls button:hover::before,
+.hero-controls button[aria-current="true"]::before {
+    background: currentColor;
+}
+
+.hero-controls button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
+}
+
 .hero-text-panel {
     grid-area: 1 / 1;
     display: grid;
@@ -97,7 +138,6 @@
     visibility: hidden;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.8s ease;
 }
 
 .hero-text-panel.active {
@@ -176,8 +216,4 @@
     line-height: 1.4;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .hero-text-panel { transition: none; }
 }

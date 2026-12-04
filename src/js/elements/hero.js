@@ -7,11 +7,17 @@ function setupHeroCarousel() {
   const slides = Array.from(document.querySelectorAll('.hero-slide-wrapper'));
   if (slides.length === 0) return;
 
+  const controls = document.getElementById('home-gallery-controls');
   let index = 0;
   let activeTextPanel;
+  let changeSlide;
+  let slideAnimations = [];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
   function showSlide() {
     const slide = slides[index];
     const video = slide.querySelector('video');
+    dots.forEach((dot, dotIndex) => dot.setAttribute('aria-current', String(dotIndex === index)));
     slide.classList.add('active');
     slide.setAttribute('aria-hidden', 'false');
     function refreshText() {
@@ -33,6 +39,10 @@ function setupHeroCarousel() {
     if (slide.heroHasCountdown) countdownTimer = setInterval(refreshText, 1000);
 
     function nextSlide() {
+      if (!finished) changeSlide((index + 1) % slides.length, 1);
+    }
+
+    changeSlide = (targetIndex, direction = Math.sign(targetIndex - index)) => {
       if (finished) return;
       finished = true;
       clearTimeout(timer);
@@ -44,9 +54,32 @@ function setupHeroCarousel() {
       }
       slide.classList.remove('active');
       slide.setAttribute('aria-hidden', 'true');
-      index = (index + 1) % slides.length;
+      const outgoingTextPanel = activeTextPanel;
+      index = targetIndex;
       showSlide();
-    }
+
+      slideAnimations.forEach((animation) => animation.cancel());
+      const incomingSlide = slides[targetIndex];
+      if (incomingSlide !== slide && !reducedMotion.matches) {
+        const timing = { duration: 650, easing: 'ease-in-out' };
+        const animateOut = (element) => element.animate([
+          { transform: 'translateX(0)', opacity: 1, visibility: 'visible' },
+          { transform: `translateX(${-direction * 100}vw)`, opacity: 1, visibility: 'visible' },
+        ], timing);
+        const animateIn = (element) => element.animate([
+          { transform: `translateX(${direction * 100}vw)` },
+          { transform: 'translateX(0)' },
+        ], timing);
+        slideAnimations = [
+          animateOut(slide),
+          animateIn(incomingSlide),
+          animateIn(activeTextPanel),
+        ];
+        if (outgoingTextPanel !== activeTextPanel) slideAnimations.push(animateOut(outgoingTextPanel));
+      } else {
+        slideAnimations = [];
+      }
+    };
 
     function skipUnavailableVideo() {
       if (finished) return;
@@ -64,7 +97,7 @@ function setupHeroCarousel() {
         video.play().catch(skipUnavailableVideo);
       }
     } else if (slides.length > 1) {
-      timer = setTimeout(nextSlide, 10000);
+      timer = setTimeout(nextSlide, 5000);
     }
   }
 
@@ -72,6 +105,20 @@ function setupHeroCarousel() {
     slide.classList.remove('active');
     slide.setAttribute('aria-hidden', 'true');
   });
+  const dots = controls && slides.length > 1 ? slides.map((_, targetIndex) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.setAttribute('aria-label', `Folie ${targetIndex + 1} von ${slides.length}`);
+    dot.setAttribute('aria-controls', 'home-gallery-slides');
+    dot.addEventListener('click', () => {
+      if (targetIndex !== index) changeSlide(targetIndex);
+    });
+    return dot;
+  }) : [];
+  if (dots.length) {
+    controls.replaceChildren(...dots);
+    controls.hidden = false;
+  }
   showSlide();
 }
 

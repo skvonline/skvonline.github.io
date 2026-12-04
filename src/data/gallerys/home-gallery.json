@@ -1,5 +1,14 @@
 [
   {
+    "video": {
+      "src": "./src/img/gallerys/home-gallery/video1.mp4",
+      "ki": false,
+      "teilweiseKi": false
+    },
+    "alt": "Video aus der Home-Gallery",
+    "textId": "welcome"
+  },
+  {
     "image": {
       "src": "./src/img/gallerys/home-gallery/01.JPG",
       "ki": false,
@@ -42,15 +51,6 @@
       "teilweiseKi": false
     },
     "alt": "Präsident Gerd",
-    "textId": "welcome"
-  },
-  {
-    "video": {
-      "src": "./src/img/gallerys/home-gallery/video1.mp4",
-      "ki": false,
-      "teilweiseKi": false
-    },
-    "alt": "Video aus der Home-Gallery",
     "textId": "welcome"
   }
 ]
