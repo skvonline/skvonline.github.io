@@ -601,14 +601,26 @@ Mehrere Medien dürfen dieselbe `textId` verwenden.
 | Feld | Typ | Pflicht | Beschreibung |
 |------|-----|---------|--------------|
 | `id` | `string` | Ja | Eindeutiger Schlüssel des Textblocks. |
-| `format` | `string` | Empfohlen | Eines der sechs Formate aus der folgenden Tabelle. Standard: `headline-subline`. |
+| `format` | `string` | Empfohlen | Eines der Formate aus der folgenden Tabelle. Standard: `headline-subline`. |
 | `topline` | `string` | Je nach Format | Kleine Zeile oberhalb des Hauptinhalts, in Großbuchstaben dargestellt. |
 | `headline` | `string` | Je nach Format | Große Überschrift. |
 | `subline` | `string` | Je nach Format | Kleinere Beschreibung unter dem Hauptinhalt. |
 | `countdown` | `string` | Bei Countdownformaten | Zielzeitpunkt ausschließlich im Format `JJJJ-MM-TT-HH:mm`, z. B. `2026-11-11-11:11`. |
-| `text_id` | `string` | Bei Countdownformaten | `id` des Textblocks, der nach Ablauf angezeigt wird, z. B. `welcome`. |
+| `text_id` | `string` | Bei Countdown und Terminübersicht | `id` des Textblocks, der außerhalb des Zeitraums angezeigt wird, z. B. `welcome`. |
 
-#### Die sechs Formate
+| `buttonLabel` | `string` | Optional | Sichtbare Beschriftung des Buttons. |
+| `buttonUrl` | `string` | Optional | Pfad ab `/` oder vollständige HTTP(S)-Adresse. |
+| `buttonExpiresAt` | `string` | Optional | Ab diesem Zeitpunkt wird der Button ausgeblendet. Format wie beim Countdown, `JJJJ-MM-TT-HH:mm`. |
+
+Button-Text und Link werden gemeinsam gepflegt. Der Button erscheint unter dem Text
+und kann mit jedem Format kombiniert werden.
+
+Beim Format `ticket-schedule` lädt die Startseite alle Termine und den Ort aus
+`ticket-dates.json`. Außerhalb des Sichtbarkeitsfensters zeigt dieselbe Folie
+den Text aus `text_id`. Das Bild und die Reihenfolge der Folie werden in
+`gallerys/home-gallery.json` bearbeitet.
+
+#### Die Formate
 
 | Nr. | `format` | Angezeigte Felder in Reihenfolge |
 |-----|----------|---------------------------------|
@@ -618,6 +630,7 @@ Mehrere Medien dürfen dieselbe `textId` verwenden.
 | 4 | `countdown-subline` | Countdown + Subline |
 | 5 | `topline-countdown` | Topline + Countdown |
 | 6 | `topline-countdown-subline` | Topline + Countdown + Subline |
+| 7 | `ticket-schedule` | Headline + optionale Subline + Kartenverkaufstermine |
 
 Nur die zum Format gehörenden Felder werden angezeigt. Fehlende oder leere
 Textfelder werden ausgelassen. Unbekannte Formate verwenden `headline-subline`.

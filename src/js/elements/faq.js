@@ -3,6 +3,24 @@
  * Lädt FAQ-Daten, rendert Fragen und Antworten und steuert Suche, Filterung und Trefferstatus.
  */
 
+function getTicketScheduleMarkup(data) {
+  const steps = data.steps.map((step, index) => {
+    const dates = step.dates.map((date) => (
+      `<time datetime="${escapeHtml(date.datetime)}">${escapeHtml(date.label)}</time>`
+    ));
+    const schedule = dates.length === 1
+      ? `<p>${dates[0]}</p>`
+      : `<ul>${dates.map((date) => `<li>${date}</li>`).join('')}</ul>`;
+    return `<article class="ticket-date">
+      <span class="ticket-date-step" aria-hidden="true">${index + 1}</span>
+      <h3>${escapeHtml(step.title)}</h3>
+      ${schedule}
+    </article>`;
+  });
+  return `<div class="ticket-dates-list">${steps.join('')}</div>
+    ${data.location ? `<p class="ticket-dates-location">${escapeHtml(data.location)}</p>` : ''}`;
+}
+
 async function loadTicketDates(container, source, signal) {
   if (!container) return;
 
@@ -15,23 +33,9 @@ async function loadTicketDates(container, source, signal) {
     if (!Number.isFinite(publishAt) || !Number.isFinite(deleteAt)) return;
     if (!Array.isArray(data.steps) || !data.steps.length || signal?.aborted) return;
 
-    const steps = data.steps.map((step, index) => {
-      const dates = step.dates.map((date) => (
-        `<time datetime="${escapeHtml(date.datetime)}">${escapeHtml(date.label)}</time>`
-      ));
-      const schedule = dates.length === 1
-        ? `<p>${dates[0]}</p>`
-        : `<ul>${dates.map((date) => `<li>${date}</li>`).join('')}</ul>`;
-      return `<article class="ticket-date">
-        <span class="ticket-date-step" aria-hidden="true">${index + 1}</span>
-        <h3>${escapeHtml(step.title)}</h3>
-        ${schedule}
-      </article>`;
-    });
     const markup = `<section class="ticket-dates" aria-labelledby="ticket-dates-title">
       <h2 id="ticket-dates-title">Aktuelle Termine zum Kartenverkauf</h2>
-      <div class="ticket-dates-list">${steps.join('')}</div>
-      ${data.location ? `<p class="ticket-dates-location">${escapeHtml(data.location)}</p>` : ''}
+      ${getTicketScheduleMarkup(data)}
     </section>`;
     let wasVisible;
     renderOnDevTimeChange(() => {

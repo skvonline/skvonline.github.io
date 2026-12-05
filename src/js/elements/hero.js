@@ -36,10 +36,15 @@ function setupHeroCarousel() {
     let finished = false;
     let timer;
     let countdownTimer;
-    if (slide.heroHasCountdown) countdownTimer = setInterval(refreshText, 1000);
+    if (slide.heroHasTimedText) countdownTimer = setInterval(refreshText, 1000);
 
     function nextSlide() {
-      if (!finished) changeSlide((index + 1) % slides.length, 1);
+      if (finished) return;
+      if (activeTextPanel?.contains(document.activeElement)) {
+        timer = setTimeout(nextSlide, 5000);
+        return;
+      }
+      changeSlide((index + 1) % slides.length, 1);
     }
 
     changeSlide = (targetIndex, direction = Math.sign(targetIndex - index)) => {
@@ -97,7 +102,7 @@ function setupHeroCarousel() {
         video.play().catch(skipUnavailableVideo);
       }
     } else if (slides.length > 1) {
-      timer = setTimeout(nextSlide, 5000);
+      timer = setTimeout(nextSlide, 6500);
     }
   }
 
@@ -123,6 +128,7 @@ function setupHeroCarousel() {
 }
 
 const HERO_TEXT_FORMATS = {
+  'ticket-schedule': ['headline', 'subline'],
   'headline-subline': ['headline', 'subline'],
   'topline-headline': ['topline', 'headline'],
   'topline-headline-subline': ['topline', 'headline', 'subline'],
@@ -131,7 +137,7 @@ const HERO_TEXT_FORMATS = {
   'topline-countdown-subline': ['topline', 'countdown', 'subline'],
 };
 
-function getHeroCountdownParts(target, now = Date.now()) {
+function parseHeroDateTime(target) {
   const match = typeof target === 'string' && target.match(/^(\d{4})-(\d{2})-(\d{2})-(\d{2}):(\d{2})$/);
   if (!match) return null;
   const [year, month, day, hour, minute] = match.slice(1).map(Number);
@@ -139,7 +145,13 @@ function getHeroCountdownParts(target, now = Date.now()) {
   // Reject impossible dates instead of silently rolling into the next month.
   if (date.getFullYear() !== year || date.getMonth() !== month - 1 ||
       date.getDate() !== day || date.getHours() !== hour || date.getMinutes() !== minute) return null;
-  const remaining = Math.max(0, Math.ceil((date.getTime() - now) / 1000));
+  return date.getTime();
+}
+
+function getHeroCountdownParts(target, now = Date.now()) {
+  const deadline = parseHeroDateTime(target);
+  if (deadline === null) return null;
+  const remaining = Math.max(0, Math.ceil((deadline - now) / 1000));
   return [Math.floor(remaining / 86400), Math.floor(remaining / 3600) % 24,
     Math.floor(remaining / 60) % 60, remaining % 60];
 }
@@ -197,23 +209,52 @@ function createHeroTextPanel(text) {
     element.textContent = content[key];
     box.append(element);
   }
+  if (text?.ticketSchedule) {
+    box.classList.add('hero-ticket-box', 'ticket-dates');
+    box.insertAdjacentHTML('beforeend', getTicketScheduleMarkup(text.ticketSchedule));
+  }
+  const button = getHeroButton(text);
+  if (button) {
+    const link = document.createElement('a');
+    link.className = 'btn';
+    link.href = button.url;
+    link.textContent = button.label;
+    box.append(link);
+  }
   if (box.childElementCount) panel.append(box);
   return panel;
 }
 
-function resolveHeroText(text, textById) {
+function resolveHeroText(text, textById, ticketDates) {
   const visited = new Set();
   let current = text;
-  while (current && HERO_TEXT_FORMATS[current.format]?.includes('countdown')) {
+  while (current) {
     if (visited.has(current)) return text;
     visited.add(current);
-    const parts = getHeroCountdownParts(current.countdown);
-    if (!parts || parts.some((value) => value > 0)) break;
+    if (current.format === 'ticket-schedule') {
+      const ticketSchedule = getHomeTicketSchedule(ticketDates);
+      if (ticketSchedule) return { ...current, ticketSchedule };
+    } else {
+      if (!HERO_TEXT_FORMATS[current.format]?.includes('countdown')) break;
+      const parts = getHeroCountdownParts(current.countdown);
+      if (!parts || parts.some((value) => value > 0)) break;
+    }
     const replacement = textById.get(current.text_id);
     if (!replacement) break;
     current = replacement;
   }
   return current;
+}
+
+function getHeroButton(text) {
+  const label = typeof text?.buttonLabel === 'string' ? text.buttonLabel.trim() : '';
+  const url = typeof text?.buttonUrl === 'string' ? text.buttonUrl.trim() : '';
+  const expiresAt = parseHeroDateTime(text?.buttonExpiresAt);
+  if (expiresAt !== null && Date.now() >= expiresAt) return null;
+  if (!label || /[\\\s]/.test(url)) return null;
+  if (/^\/(?!\/)/.test(url)) return { label, url };
+  if (/^https?:\/\//i.test(url) && URL.canParse(url)) return { label, url };
+  return null;
 }
 
 function getHeroTextKey(text) {
@@ -224,19 +265,30 @@ function getHeroTextKey(text) {
     subline: text?.subline ?? text?.text,
     countdown: text?.countdown,
   };
-  return JSON.stringify([format, ...HERO_TEXT_FORMATS[format].map((key) =>
+  return JSON.stringify([format, getHeroButton(text), text?.ticketSchedule, ...HERO_TEXT_FORMATS[format].map((key) =>
     typeof content[key] === 'string' && content[key].trim() ? content[key] : '')]);
+}
+
+function getHomeTicketSchedule(data, now = Date.now()) {
+  if (!(now >= Date.parse(data?.publishAt) && now < Date.parse(data?.deleteAt))) return null;
+  const steps = Array.isArray(data.steps)
+    ? data.steps.filter((step) => step?.title && Array.isArray(step.dates) && step.dates.length)
+    : [];
+  return steps.length ? { steps, location: data.location } : null;
 }
 
 async function loadHomeGallery() {
   const galleryContainer = document.getElementById('home-gallery-slides');
   if (!galleryContainer) return;
 
-  const [galleryItems, texts] = await Promise.all([
+  const [galleryItems, texts, ticketDates] = await Promise.all([
     fetch('./src/data/gallerys/home-gallery.json').then((response) => response.json()),
     fetch('./src/data/home-gallery-texts.json')
       .then((response) => response.ok ? response.json() : [])
       .catch(() => []),
+    fetch('./src/data/ticket-dates.json')
+      .then((response) => response.ok ? response.json() : null)
+      .catch(() => null),
   ]);
   if (!Array.isArray(galleryItems) || galleryItems.length === 0) {
     return;
@@ -253,9 +305,10 @@ async function loadHomeGallery() {
   const panels = new Map();
   function attachText(slide, item) {
     const text = item.textId === null ? null : textById.get(item.textId || 'welcome') || textById.get('welcome') || fallback;
-    slide.heroHasCountdown = HERO_TEXT_FORMATS[text?.format]?.includes('countdown');
+    slide.heroHasTimedText = Boolean(text?.buttonExpiresAt) || text?.format === 'ticket-schedule' ||
+      HERO_TEXT_FORMATS[text?.format]?.includes('countdown');
     slide.getHeroTextPanel = () => {
-      const resolved = resolveHeroText(text, textById);
+      const resolved = resolveHeroText(text, textById, ticketDates);
       const key = getHeroTextKey(resolved);
       if (!panels.has(key)) {
         const panel = createHeroTextPanel(resolved);
