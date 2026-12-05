@@ -1,5 +1,13 @@
 [
   {
+    "id": "kartenverkauf",
+    "format": "ticket-schedule",
+    "text_id": "welcome",
+    "headline": "Kartenverkauf",
+    "buttonLabel": "Infos zum Kartenverkauf",
+    "buttonUrl": "/faq/kartenverkauf/"
+  },
+  {
     "id": "welcome",
     "format": "headline-subline",
     "headline": "Herzlich willkommen beim Sandersdorfer Karnevalsverein e.V.",
@@ -9,7 +17,10 @@
     "id": "strassenkarneval",
     "format": "topline-headline",
     "topline": "Gemeinsam feiern",
-    "headline": "Straßenkarneval in Sandersdorf"
+    "headline": "Straßenkarneval in Sandersdorf",
+    "buttonLabel": "Infos zum Karnevalsumzug",
+    "buttonUrl": "/veranstaltungen/?event=karnevalsumzug-in-sandersdorf",
+    "buttonExpiresAt": "2027-02-08-00:00"
   },
   {
     "id": "spassAnDerFreude",
