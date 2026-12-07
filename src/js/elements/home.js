@@ -44,11 +44,13 @@ async function loadHomeContent() {
         buttonId: 'events-more',
         chunkSize: 3,
         renderItem: (event, index) => {
+          const detailQuery = getEventDetailQuery(event);
+          const title = event.title || 'Veranstaltung';
           const imagePath = getEventImagePath(event);
           const hasImage = Boolean(imagePath);
           const imageSideClass = `${index % 2 === 0 ? 'event-card--image-left' : 'event-card--image-right'}${hasImage ? '' : ' event-card--no-image'}`;
           const imageMarkup = hasImage
-            ? `<div class="event-card-media">${createImageMarkup(event.image, event.title || 'Veranstaltung', 'event-image')}</div>`
+            ? `<div class="event-card-media">${createImageMarkup(event.image, title, 'event-image')}</div>`
             : '';
 
         return `
@@ -57,7 +59,7 @@ async function loadHomeContent() {
           <div class="event-card-layout">
             ${imageMarkup}
             <div class="event-card-body">
-              <h3>${event.title || 'Veranstaltung'}</h3>
+              <h3>${detailQuery ? `<a class="event-card-link" href="./veranstaltungen/${detailQuery}">${title}</a>` : title}</h3>
               ${getEventDetailsMarkup(event)}
               <div class="event-card-actions">
                 ${getNewsLinksMarkup(event)}

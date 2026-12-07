@@ -43,6 +43,23 @@
     overflow-wrap: anywhere;
 }
 
+.event-card-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.event-card-link:hover,
+.event-card-link:focus-visible {
+    text-decoration: underline;
+}
+
+.event-card .event-card-actions :is(a, button) {
+    position: relative;
+    z-index: 2;
+}
+
 .event-card--centered-last {
     grid-column: 1 / -1;
     justify-self: center;
