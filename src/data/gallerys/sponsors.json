@@ -174,5 +174,13 @@
       "teilweiseKi": false
     },
     "alt": "Gottloeber Apotheken"
+  },
+  {
+    "image": {
+      "src": "./src/img/gallerys/sponsors/42760.jpg",
+      "ki": false,
+      "teilweiseKi": false
+    },
+    "alt": "City-Sport-Wilke"
   }
 ]
