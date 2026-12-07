@@ -1,5 +1,31 @@
 [
   {
+    "title": "Anmeldung zum Karnevalsumzug 2027 jetzt möglich!",
+    "date": "07.12.2026",
+    "text": "Ihr wollt am Karnevalsumzug 2027 in Sandersdorf als Akteur teilnehmen? Dann ladet euch die Sicherheitsbelehrung und das Anmeldeformular herunter und meldet euch an bei uns.",
+    "image": {
+      "src": "./src/img/news/02.JPG",
+      "ki": false,
+      "teilweiseKi": false
+    },
+    "publishAt": "2026-12-07-00:00",
+    "deleteAt": "2027-02-07-23:59",
+    "links": [
+      {
+        "label": "Informationen zum Karnevalsumzug",
+        "url": "https://www.skvonline.de/veranstaltungen/?event=karnevalsumzug-in-sandersdorf",
+        "type": "more"
+      },
+      {
+        "label": "E-Mail",
+        "url": "mailto:umzug@skvonline.de?subject=Anmeldung%20zum%20Karnevalsumzug%202027%20in%20Sandersdorf",
+        "type": "mail"
+      }
+    ],
+    "large": true
+  },
+  {
+    "large": true,
     "title": "Teilnahme am Lettiner Freundschaftswettkampf",
     "date": "19.09.2026",
     "text": "Am heutigen Samstag haben unser Solomariechen Luna und unsere Tanzgruppe Voyage am Lettiner Freundschaftswettkampf teilgenommen. Mehr Einblicke und die Ergebnisse findet ihr auf Instagram und Facebook. ",
@@ -21,10 +47,10 @@
         "url": "https://www.facebook.com/share/p/1DgXP5K4es/",
         "type": "facebook"
       }
-    ],
-    "large": true
+    ]
   },
   {
+    "large": false,
     "title": "Beginn des Kartenverkaufs für die 48. Session",
     "date": "04.09.2026",
     "text": "Bald geht es wieder los. Der Vorverkauf der Karten für die Lumpenbälle startet auch bald. Alle Informationen dazu findet ihr hier:",
@@ -36,10 +62,10 @@
         "url": "./faq/kartenverkauf",
         "type": "more"
       }
-    ],
-    "large": false
+    ]
   },
   {
+    "large": true,
     "title": "Sommerausflug der Kindergruppen",
     "date": "29.08.2026",
     "text": "Unsere Wild Kidz, Unique und die Funkengarde waren zum gemeinsamen Sommerausflug in Beelitz unterwegs. Auf dem Baumkronen- und Barfußpfad standen Spaß und gemeinsame Erlebnisse im Mittelpunkt. Ein großes Dankeschön an alle Trainer und Betreuer, die diesen schönen Tag möglich gemacht haben!",
@@ -66,10 +92,10 @@
         "url": "https://www.instagram.com/reel/DcoK5BzoKl7/?igsi=dHE5am9rN3JkNQ==",
         "type": "instagram"
       }
-    ],
-    "large": true
+    ]
   },
   {
+    "large": true,
     "title": "Sommerfest des Sandersdorfer Karnevalsvereins",
     "date": "27.06.2026",
     "text": "Heute stand wieder der Sessions-Abschluss des SKV an. Auf dem Vereinsgelände der Segler wurde ausgiebig gefeiert und auf die erfolgreiche vergangene Session angestoßen. Die Förstergrube sorgte auch für eine erfrischende Abkühlung an diesem Abend. Sandoria Hellau.",
@@ -91,10 +117,10 @@
         "url": "https://www.facebook.com/reel/27270034479334962",
         "type": "facebook"
       }
-    ],
-    "large": true
+    ]
   },
   {
+    "large": true,
     "title": "Frühjahrsputz in Sandersdorf - Der SKV war dabei",
     "date": "11.04.2026",
     "text": "Heute hat der SKV mit die Stadt geputzt. Es waren ca. 20 Vereinsmitglieder am Start. Auf Facebook und Instagram erhaltet Ihr ein paar Eindrücke vom Frühjahrsputz:",
@@ -115,10 +141,10 @@
         "url": "https://www.facebook.com/share/p/17tCVKRWQL/",
         "type": "facebook"
       }
-    ],
-    "large": true
+    ]
   },
   {
+    "large": true,
     "title": "Auftritt beim Weinfrühling in Sandersdorf",
     "date": "08.04.2026",
     "text": "Unsere Tanzgruppen Unique und Zuckerpuppen werden euch beim Weinfrühling in Sandersdorf mit Ihren Tänzen verzaubern.",
@@ -144,7 +170,6 @@
         "url": "https://www.instagram.com/skv_zuckerpuppen",
         "type": "instagram"
       }
-    ],
-    "large": true
+    ]
   }
 ]
