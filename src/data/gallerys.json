@@ -1,0 +1,47 @@
+{
+  "baseUrl": "https://filedn.eu/ljw40Oqv9hfy7EWjA1fSliR/",
+  "sessions": {
+    "47": [
+      {
+        "eventType": "Lumpenball",
+        "id": "2025-11-lumpenball",
+        "folder": "lumpenball",
+        "period": "2025-11"
+      },
+      {
+        "eventType": "Fasching",
+        "id": "2026-02-fasching",
+        "folder": "fasching",
+        "period": "2026-02"
+      },
+      {
+        "eventType": "Sonstiges",
+        "id": "2026-02-romo",
+        "title": "RoMo",
+        "folder": "narrengipfel",
+        "period": "2026-02"
+      },
+      {
+        "eventType": "Narrengipfel",
+        "id": "2026-03-narrengipfel",
+        "folder": "narrengipfel",
+        "period": "2026-03"
+      },
+      {
+        "eventType": "Sonstiges",
+        "id": "2026-06-sommerfest",
+        "title": "Sommerfest",
+        "folder": "narrengipfel",
+        "period": "2026-06"
+      }
+    ],
+    "48": [
+      {
+        "eventType": "Lumpenball",
+        "id": "2026-11-lumpenball",
+        "folder": "lumpenball",
+        "period": "2026-11"
+      }
+    ]
+  }
+}

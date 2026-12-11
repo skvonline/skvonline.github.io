@@ -92,4 +92,5 @@ window.SKV.init = async function init() {
   normalizeComponentLinks(page);
   await setupHeaderNoticeBar(page);
   await setupHeaderNavigation(page);
+  if (page === 'vereinsarchiv' || page === 'galerie') await loadVereinsarchiv({ galleryPage: page === 'galerie' });
 };

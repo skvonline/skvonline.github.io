@@ -587,7 +587,7 @@
     "adultPair": [
       {
         "prince": "Holger I.",
-        "princess": "Heike II."
+        "princess": "Heike III."
       }
     ],
     "childPair": [
@@ -618,6 +618,22 @@
     "year": "1991/1992",
     "adultPair": [
       {
+        "prince": "Torsten II.",
+        "princess": "Heike II."
+      }
+    ],
+    "childPair": [
+      {
+        "prince": "Benjamin I.",
+        "princess": "F. Schmidt I."
+      }
+    ]
+  },
+  {
+    "session": "12. Session",
+    "year": "1990/1991",
+    "adultPair": [
+      {
         "prince": "Torsten I.",
         "princess": "Kathleen I."
       }
@@ -630,8 +646,8 @@
     ]
   },
   {
-    "session": "12. Session",
-    "year": "1990/1991",
+    "session": "11. Session",
+    "year": "1989/1990",
     "adultPair": [
       {
         "prince": "Thomas II.",
@@ -646,8 +662,8 @@
     ]
   },
   {
-    "session": "11. Session",
-    "year": "1989/1990",
+    "session": "10. Session",
+    "year": "1988/1989",
     "adultPair": [
       {
         "prince": "Roy I.",
@@ -662,7 +678,7 @@
     ]
   },
   {
-    "session": "10. Session",
+    "session": "9. Session",
     "year": "1987/1988",
     "adultPair": [
       {
@@ -678,7 +694,7 @@
     ]
   },
   {
-    "session": "9. Session",
+    "session": "8. Session",
     "year": "1986/1987",
     "adultPair": [
       {
@@ -688,7 +704,7 @@
     ]
   },
   {
-    "session": "8. Session",
+    "session": "7. Session",
     "year": "1985/1986",
     "adultPair": [
       {
@@ -704,7 +720,7 @@
     ]
   },
   {
-    "session": "7. Session",
+    "session": "6. Session",
     "year": "1984/1985",
     "adultPair": [
       {
@@ -720,7 +736,7 @@
     ]
   },
   {
-    "session": "6. Session",
+    "session": "5. Session",
     "year": "1983/1984",
     "adultPair": [
       {
@@ -730,7 +746,7 @@
     ]
   },
   {
-    "session": "5. Session",
+    "session": "4. Session",
     "year": "1982/1983",
     "adultPair": [
       {
@@ -740,7 +756,7 @@
     ]
   },
   {
-    "session": "4. Session",
+    "session": "3. Session",
     "year": "1981/1982",
     "adultPair": [
       {
@@ -750,7 +766,7 @@
     ]
   },
   {
-    "session": "3. Session",
+    "session": "2. Session",
     "year": "1980/1981",
     "adultPair": [
       {
@@ -760,7 +776,7 @@
     ]
   },
   {
-    "session": "2. Session",
+    "session": "1. Session",
     "year": "1979/1980",
     "adultPair": [
       {

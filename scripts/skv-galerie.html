@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bildergalerie</title>
+  <style>
+    body { margin: 0; color: #172033; font: 1rem system-ui, sans-serif; }
+    p { margin: 0; }
+    ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr));
+      gap: 0.75rem;
+      list-style: none;
+      margin: 0;
+      padding: 2px;
+    }
+    img, .gallery-photo { display: block; border-radius: 8px; }
+    img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #e7eefb; user-select: none; }
+    .preview-image { height: 100dvh; border-radius: 0; aspect-ratio: auto; object-fit: contain; }
+    .gallery-photo { width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+    .gallery-photo:focus-visible { outline: 2px solid #1d4ed8; }
+  </style>
+</head>
+<body>
+  <main>
+    <p role="status">Fotos werden geladen …</p>
+  </main>
+  <script>
+    const main = document.querySelector('main');
+    const status = main.querySelector('[role="status"]');
+    const photoNames = new Map();
+    const embedded = window.parent !== window;
+    const parentOrigin = document.referrer ? new URL(document.referrer).origin : '';
+
+    if (embedded) {
+      new ResizeObserver(() => {
+        window.parent.postMessage({
+          type: 'skv-gallery-height',
+          height: Math.ceil(main.getBoundingClientRect().height),
+        }, parentOrigin || '*');
+      }).observe(main);
+      window.addEventListener('message', async (event) => {
+        if (event.source !== window.parent || (parentOrigin && event.origin !== parentOrigin)) return;
+        const { type, src, requestId } = event.data || {};
+        if (type !== 'skv-gallery-download' || !photoNames.has(src)) return;
+        const result = { type: 'skv-gallery-download-result', requestId, name: photoNames.get(src) };
+        try {
+          const response = await fetch(src, { signal: AbortSignal.timeout(15000) });
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          result.blob = await response.blob();
+        } catch {
+          result.blob = null;
+        }
+        window.parent.postMessage(result, event.origin === 'null' ? '*' : event.origin);
+      });
+    }
+
+    for (const eventName of ['contextmenu', 'dragstart']) {
+      main.addEventListener(eventName, (event) => {
+        if (event.target.closest('img, .gallery-photo')) event.preventDefault();
+      });
+    }
+
+    function isSingleName(value) {
+      return Boolean(value) && value !== '.' && value !== '..' && !/[\/\\\x00]/.test(value);
+    }
+
+    async function showGallery() {
+      const params = new URLSearchParams(location.search);
+      const session = params.get('session');
+      const folder = params.get('folder');
+      const title = params.get('title') || 'Galerie';
+      if (!/^\d{3,6}-session$/.test(session || '') || !isSingleName(folder)) {
+        status.textContent = 'Galerie nicht gefunden.';
+        return;
+      }
+
+      try {
+        const directory = new URL(session + '/' + encodeURIComponent(folder) + '/', location.href);
+        const response = await fetch(directory, { cache: 'no-cache', redirect: 'error' });
+        if (response.status === 404) {
+          status.textContent = 'Fotos noch nicht verfügbar.';
+          return;
+        }
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+
+        const html = await response.text();
+        const listing = html.match(/\bvar\s+directLinkData\s*=\s*(\{[\s\S]*?\})\s*;?\s*<\/script>/i);
+        if (!listing) throw new Error('pCloud-Dateiliste fehlt');
+        const { content } = JSON.parse(listing[1]);
+        const photos = content.filter(({ name, icon }) =>
+          icon !== 20 && isSingleName(name) && /\.(?:avif|bmp|gif|jpe?g|png|webp)$/i.test(name)
+        );
+        if (!photos.length) {
+          status.textContent = 'Fotos noch nicht verfügbar.';
+          return;
+        }
+
+        if (params.get('mode') === 'preview') {
+          const image = document.createElement('img');
+          image.className = 'preview-image';
+          image.src = new URL(encodeURIComponent(photos[0].name), directory).href;
+          image.alt = '';
+          image.draggable = false;
+          main.replaceChildren(image);
+          return;
+        }
+
+        const list = document.createElement('ul');
+        const photoList = photos.map(({ name }, index) => ({
+          src: new URL(encodeURIComponent(name), directory).href,
+          alt: title + ' – Foto ' + (index + 1),
+        }));
+        photos.forEach(({ name }, index) => {
+          const item = document.createElement('li');
+          const button = document.createElement('button');
+          const image = document.createElement('img');
+          button.type = 'button';
+          button.className = 'gallery-photo';
+          const entry = photoList[index];
+          image.src = entry.src;
+          image.alt = entry.alt;
+          image.loading = 'lazy';
+          image.decoding = 'async';
+          image.draggable = false;
+          photoNames.set(image.src, name);
+          button.addEventListener('click', () => {
+            if (embedded) {
+              window.parent.postMessage({ type: 'skv-gallery-photo', ...entry, photos: photoList }, parentOrigin || '*');
+            }
+          });
+          button.append(image);
+          item.append(button);
+          list.append(item);
+        });
+        main.replaceChildren(list);
+      } catch (error) {
+        console.error('Galerie konnte nicht geladen werden.', error);
+        status.textContent = 'Die Fotos konnten gerade nicht geladen werden.';
+      }
+    }
+
+    showGallery();
+  </script>
+</body>
+</html>

@@ -270,13 +270,13 @@ function drawRoyalDownloadLabel(context, canvasWidth, canvasHeight, options) {
   context.restore();
 }
 
-async function downloadRoyalImageWithOverlay(pair) {
+async function downloadRoyalImageWithOverlay(pair, pathPrefix = './') {
   if (!pair?.hasImage || !pair.image?.src) return;
 
   const [baseImage, labelImage] = await Promise.all([
     loadImageAsset(pair.image.src),
     pair.image.ki || pair.image.teilweiseKi
-      ? loadImageAsset(`./src/img/ki_labels/${pair.image.ki ? 'ki' : 'teilweise_ki'}_${pair.image.theme}.png`)
+      ? loadImageAsset(`${pathPrefix}src/img/ki_labels/${pair.image.ki ? 'ki' : 'teilweise_ki'}_${pair.image.theme}.png`)
       : Promise.resolve(null),
   ]);
 

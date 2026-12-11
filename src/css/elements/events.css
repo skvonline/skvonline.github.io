@@ -407,7 +407,7 @@
     text-decoration: underline;
 }
 
-.event-detail-neighbor time {
+.event-detail-neighbor :is(time, small) {
     font-size: 0.875rem;
     color: #475569;
     margin-inline-start: 0.35rem;
@@ -482,7 +482,7 @@
         height: 1.5rem;
     }
 
-    .event-detail-neighbor time {
+    .event-detail-neighbor :is(time, small) {
         display: block;
         margin-inline-start: 0;
     }

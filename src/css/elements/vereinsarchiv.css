@@ -1,0 +1,531 @@
+.archiv-list {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+
+.archiv-session-link {
+    height: 100%;
+    display: grid;
+    align-content: center;
+    gap: 0.4rem;
+    border: 1px solid transparent;
+}
+
+.archiv-session-link:hover,
+.archiv-session-link:focus-visible {
+    border-color: var(--skv-primary);
+}
+
+.archiv-session-link strong {
+    color: var(--skv-dark);
+    font-size: 1.35rem;
+}
+
+.archiv-back-link {
+    color: var(--skv-dark);
+    text-decoration: underline;
+}
+
+.archiv-detail {
+    display: grid;
+    gap: clamp(1rem, 3vw, 1.75rem);
+    max-width: 1000px;
+    margin-inline: auto;
+    text-align: left;
+}
+
+.archiv-detail .archiv-back-link {
+    font-weight: 700;
+    text-underline-offset: 0.25em;
+}
+
+.archiv-session-header {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    gap: clamp(1.25rem, 4vw, 2.5rem);
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    border-radius: 24px;
+    background: radial-gradient(ellipse at top right, #2659dd, transparent 75%), #101e51;
+    color: #fff;
+    box-shadow: 0 16px 36px rgba(14, 43, 125, 0.17);
+}
+
+.archiv-club-crest {
+    position: absolute;
+    z-index: -1;
+    right: 0;
+    bottom: 0;
+    width: clamp(9rem, 32vw, 21rem);
+    height: auto;
+    transform: translate(17%, 48%);
+    opacity: 0.19;
+    pointer-events: none;
+}
+
+.archiv-session-header:has(.archiv-motto) .archiv-club-crest {
+    transform: translate(17%, 17%);
+}
+
+.archiv-session-header h1,
+.archiv-motto h2,
+.archiv-motto p,
+.archiv-pairs h2,
+.archiv-pairs p {
+    margin: 0;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.archiv-portrait-download h2,
+.archiv-galleries h2,
+.archiv-gallery-list h3 {
+    margin: 0;
+    text-align: left;
+}
+
+.archiv-portrait-download h2,
+.archiv-galleries h2 {
+    margin-bottom: 0.75rem;
+    color: var(--skv-dark);
+}
+
+.archiv-session-media {
+    display: grid;
+    align-items: start;
+    gap: clamp(1rem, 3vw, 1.75rem);
+}
+
+@media (min-width: 760px) {
+    .archiv-session-media--with-galleries {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+
+    .archiv-session-media--with-galleries .archiv-portrait-download {
+        align-self: stretch;
+        grid-template-rows: auto 1fr auto;
+    }
+
+    .archiv-session-media--with-galleries .archiv-gallery-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .archiv-session-media--with-galleries .archiv-gallery-preview {
+        display: grid;
+        grid-template-columns: minmax(6rem, 34%) minmax(0, 1fr);
+        align-items: center;
+    }
+}
+
+.archiv-events {
+    overflow: hidden;
+    border: 1px solid #dfe7f6;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(14, 43, 125, 0.07);
+}
+
+.archiv-events h2 {
+    margin: 0;
+    padding: 1rem clamp(1rem, 3vw, 1.75rem);
+    border-bottom: 1px solid #dfe7f6;
+    background: #f0f4ff;
+    color: var(--skv-dark);
+    font-size: clamp(1.15rem, 3vw, 1.45rem);
+    text-align: left;
+}
+
+.archiv-event-list {
+    list-style: none;
+    margin: 0;
+    padding: 0 clamp(1rem, 3vw, 1.75rem);
+}
+
+.archiv-event-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    padding-block: 0.85rem;
+}
+
+.archiv-event-title {
+    flex: 1 1 16rem;
+    min-width: 0;
+    color: var(--skv-dark);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.archiv-event-date {
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background: #edf2ff;
+    color: var(--skv-dark);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.archiv-event-list li + li {
+    border-top: 1px solid #e8edf7;
+}
+
+.archiv-gallery-list {
+    list-style: none;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    margin: 0;
+    padding: 0;
+}
+
+.archiv-gallery-frame {
+    display: block;
+    width: 100%;
+    height: 15rem;
+    margin-top: 0.75rem;
+    border: 0;
+}
+
+.archiv-session-number,
+.archiv-session-year {
+    display: block;
+}
+
+.archiv-session-year,
+.archiv-motto h2 {
+    color: #d7e4ff;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.archiv-session-number {
+    margin-top: 0.3rem;
+    font-size: clamp(1.75rem, 8vw, 5.75rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    font-variant-numeric: tabular-nums;
+}
+
+.archiv-motto {
+    border-top: 1px solid rgba(255, 255, 255, 0.32);
+    padding-top: 1rem;
+}
+
+.archiv-motto p {
+    margin-top: 0.45rem;
+    font-size: clamp(1.1rem, 3vw, 1.55rem);
+    line-height: 1.4;
+}
+
+.archiv-pairs {
+    display: grid;
+    gap: 0.85rem;
+    align-content: start;
+}
+
+.archiv-portrait-download {
+    display: grid;
+    min-width: 0;
+}
+
+.archiv-portrait-download > p {
+    margin: 0.75rem 0 0;
+}
+
+.archiv-download-button {
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    cursor: pointer;
+}
+
+.archiv-download-button:hover,
+.archiv-download-button:focus-visible {
+    background: rgba(2, 6, 23, 0.85);
+}
+
+.archiv-download-button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+.archiv-pair-photo {
+    position: relative;
+    display: grid;
+    width: 100%;
+    margin: 0 auto;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #e7eefb;
+}
+
+.archiv-pair-photo > .image-with-label {
+    display: block;
+}
+
+.archiv-pair-photo > figcaption {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.archiv-portrait {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 11rem;
+    object-fit: cover;
+}
+
+.archiv-pairs section {
+    padding: clamp(1rem, 3vw, 1.5rem);
+    border: 1px solid #d5def0;
+    border-radius: 16px;
+    background: #fff;
+}
+
+.archiv-pairs h2 {
+    color: var(--skv-dark);
+    font-size: 1rem;
+}
+
+.archiv-pairs p {
+    margin-top: 0.5rem;
+    font-size: 1.15rem;
+    line-height: 1.55;
+}
+
+@media (min-width: 640px) {
+    .archiv-pairs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 639px) {
+    .archiv-session-header:has(.archiv-motto) .archiv-club-crest {
+        transform: translate(17%, 10%);
+    }
+}
+
+.archiv-gallery-preview {
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    height: 100%;
+}
+
+.archiv-gallery-preview:hover h3 a,
+.archiv-gallery-preview:focus-within h3 a {
+    text-decoration: underline;
+}
+
+.archiv-gallery-preview .archiv-gallery-frame {
+    min-width: 0;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin: 0;
+    background: var(--skv-light);
+    pointer-events: none;
+}
+
+.archiv-gallery-caption {
+    padding: 0.75rem 1rem;
+    overflow-wrap: anywhere;
+}
+
+.archiv-gallery-preview h3 {
+    color: var(--skv-dark);
+}
+
+.archiv-gallery-preview h3 a {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.archiv-gallery-period {
+    margin: 0.15rem 0 0;
+    color: #475569;
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+.archiv-gallery-preview h3 a::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+}
+
+.archiv-gallery-preview:focus-within {
+    outline: 2px solid var(--skv-primary);
+    outline-offset: 3px;
+}
+
+.archiv-gallery-detail .archiv-session-header {
+    gap: 0.65rem;
+}
+
+.archiv-gallery-detail .archiv-club-crest {
+    transform: translate(17%, 32%);
+}
+
+.archiv-gallery-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--skv-dark);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.archiv-gallery-breadcrumb a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.archiv-gallery-breadcrumb span {
+    color: #64748b;
+}
+
+.archiv-gallery-detail .archiv-session-header p {
+    margin: 0;
+    text-align: left;
+}
+
+.archiv-photo-dialog {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    max-height: 100dvh;
+    padding: clamp(0.65rem, 2.5vw, 2rem);
+    border: 0;
+    background: transparent;
+    color: #fff;
+    overflow: auto;
+}
+
+.archiv-photo-dialog::backdrop {
+    background: rgba(5, 8, 15, 0.95);
+    backdrop-filter: blur(12px);
+}
+
+.archiv-photo-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.55rem;
+    max-width: 1440px;
+    margin: 0 auto clamp(0.5rem, 2vh, 1rem);
+}
+
+.archiv-photo-icon {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 50%;
+    background: rgba(20, 23, 31, 0.84);
+    color: #fff;
+    cursor: pointer;
+}
+
+.archiv-photo-icon[hidden] {
+    display: none;
+}
+
+.archiv-photo-icon:hover {
+    background: #343b48;
+}
+
+.archiv-photo-icon:focus-visible {
+    outline: 2px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+.archiv-photo-icon:disabled {
+    opacity: 0.55;
+    cursor: wait;
+}
+
+.archiv-photo-icon svg {
+    display: block;
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.archiv-photo-stage {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-items: center;
+    max-width: 1440px;
+    min-height: min(30dvh, 220px);
+    margin-inline: auto;
+    padding-inline: clamp(0rem, 5vw, 4.5rem);
+}
+
+.archiv-photo-media {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+    overflow: hidden;
+    border-radius: clamp(7px, 1vw, 14px);
+    box-shadow: 0 16px 55px rgba(0, 0, 0, 0.5);
+}
+
+.archiv-photo-image {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: calc(100dvh - clamp(7rem, 15vh, 11rem));
+    object-fit: contain;
+    user-select: none;
+}
+
+.archiv-photo-watermark {
+    position: absolute;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+}
+
+@media (max-width: 640px) {
+    .archiv-photo-stage {
+        padding-inline: 0;
+    }
+}
+
+.archiv-photo-previous,
+.archiv-photo-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.archiv-photo-previous {
+    left: clamp(0.4rem, 2vw, 1rem);
+}
+
+.archiv-photo-next {
+    right: clamp(0.4rem, 2vw, 1rem);
+}
+
+.archiv-photo-status {
+    margin: 0.75rem 0 0;
+    text-align: center;
+}
