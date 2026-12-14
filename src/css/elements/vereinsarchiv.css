@@ -1,28 +1,3 @@
-.archiv-list {
-    list-style: none;
-    margin: 2rem 0 0;
-    padding: 0;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-}
-
-.archiv-session-link {
-    height: 100%;
-    display: grid;
-    align-content: center;
-    gap: 0.4rem;
-    border: 1px solid transparent;
-}
-
-.archiv-session-link:hover,
-.archiv-session-link:focus-visible {
-    border-color: var(--skv-primary);
-}
-
-.archiv-session-link strong {
-    color: var(--skv-dark);
-    font-size: 1.35rem;
-}
-
 .archiv-back-link {
     color: var(--skv-dark);
     text-decoration: underline;
@@ -39,6 +14,11 @@
 .archiv-detail .archiv-back-link {
     font-weight: 700;
     text-underline-offset: 0.25em;
+}
+
+.archiv-detail .archiv-back {
+    margin: 0;
+    text-align: left;
 }
 
 .archiv-session-header {
@@ -68,6 +48,162 @@
 
 .archiv-session-header:has(.archiv-motto) .archiv-club-crest {
     transform: translate(17%, 17%);
+}
+
+.archiv-overview-header {
+    gap: 0.75rem;
+    padding-block: clamp(2.5rem, 7vw, 5rem);
+}
+
+.archiv-overview-header[hidden] {
+    display: none;
+}
+
+.archiv-overview-header .archiv-club-crest {
+    right: clamp(0rem, 4vw, 3rem);
+    transform: translate(12%, 27%);
+    opacity: 0.14;
+}
+
+.archiv-overview-header h1,
+.archiv-overview-header p {
+    margin: 0;
+    text-align: left;
+}
+
+.archiv-overview-header h1 {
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+}
+
+.archiv-overview-header p {
+    max-width: 46ch;
+    color: #e2ebff;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    line-height: 1.55;
+}
+
+.archiv-list {
+    list-style: none;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: clamp(0.85rem, 2vw, 1.25rem);
+    margin: clamp(1rem, 3vw, 2rem) 0 0;
+    padding: 0;
+}
+
+.archiv-session-link {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: start;
+    align-items: center;
+    gap: 0.3rem 0.65rem;
+    height: 100%;
+    min-height: 7rem;
+    padding: clamp(1rem, 2vw, 1.4rem);
+    border: 1px solid #dfe7f6;
+    border-radius: 16px;
+    background: #fff;
+    color: var(--skv-dark);
+    box-shadow: 0 4px 16px rgba(14, 43, 125, 0.06);
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.archiv-card-watermark {
+    position: absolute;
+    z-index: -1;
+    display: flex;
+    align-items: flex-end;
+    gap: 0.4rem;
+    right: 0.75rem;
+    bottom: 0;
+    color: #eaf0fc;
+    font-family: Impact, "Arial Narrow", sans-serif;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.archiv-watermark-label {
+    font-size: clamp(1.05rem, 3vw, 1.65rem);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    transform: translateY(0.1em);
+}
+
+.archiv-watermark-number {
+    font-size: clamp(5.5rem, 11vw, 8rem);
+    letter-spacing: -0.035em;
+    transform: translateY(0.11em);
+}
+
+.archiv-session-link strong {
+    font-size: clamp(1.45rem, 3vw, 1.85rem);
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums;
+}
+
+.archiv-card-motto {
+    grid-column: 1 / -1;
+    margin-top: 0.45rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #dfe7f6;
+    color: #475569;
+    line-height: 1.5;
+}
+
+.archiv-session-link:hover,
+.archiv-session-link:focus-visible {
+    border-color: var(--skv-primary);
+}
+
+.archiv-session-link:focus-visible {
+    outline: 2px solid var(--skv-primary);
+    outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+    .archiv-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(0.5rem, 2vw, 0.85rem);
+    }
+
+    .archiv-session-link {
+        column-gap: 0.25rem;
+        padding: clamp(0.55rem, 2vw, 0.9rem);
+    }
+
+    .archiv-session-link strong {
+        font-size: clamp(1rem, 3.6vw, 1.45rem);
+    }
+
+    .archiv-card-arrow {
+        width: clamp(1.15rem, 4vw, 1.75rem);
+        height: clamp(1.15rem, 4vw, 1.75rem);
+        font-size: 0.85rem;
+    }
+
+    .archiv-card-motto {
+        padding-top: 0.5rem;
+        font-size: 0.875rem;
+    }
+
+    .archiv-card-watermark {
+        right: 0.4rem;
+        gap: 0.25rem;
+    }
+
+    .archiv-watermark-label {
+        font-size: clamp(0.85rem, 3.2vw, 1.2rem);
+    }
+
+    .archiv-watermark-number {
+        font-size: clamp(4rem, 20vw, 7rem);
+    }
 }
 
 .archiv-session-header h1,

@@ -30,14 +30,16 @@ async function loadVereinsarchiv({ galleryPage = false } = {}) {
 
     if (selectedSession === null) {
       content.innerHTML = sessions.length ? `
-        <p>Sessionen, Mottos, Prinzenpaare und Veranstaltungen des Sandersdorfer Karnevalsvereins.</p>
-        <ul class="grid cards-3 archiv-list">
+        <ul class="grid archiv-list" aria-label="Sessionen">
           ${sessions.map((session) => `
             <li>
-              <a class="card archiv-session-link" href="?session=${session.number}">
-                <span>${escapeHtml(session.session)}</span>
+              <a class="archiv-session-link" href="?session=${session.number}">
                 <strong>${escapeHtml(session.year)}</strong>
-                ${session.motto?.trim() ? `<span>${escapeHtml(session.motto)}</span>` : ''}
+                ${session.motto?.trim() ? `<span class="archiv-card-motto">${escapeHtml(session.motto.trim())}</span>` : ''}
+                <span class="archiv-card-watermark">
+                  <span class="archiv-watermark-label">Session</span>
+                  <span class="archiv-watermark-number">${session.number}</span>
+                </span>
               </a>
             </li>
           `).join('')}
@@ -48,7 +50,7 @@ async function loadVereinsarchiv({ galleryPage = false } = {}) {
 
     const index = sessions.findIndex((entry) => String(entry.number) === selectedSession || entry.year === selectedSession);
     const session = sessions[index];
-    const backLink = '<p><a class="archiv-back-link" href="../vereinsarchiv/">← Alle Sessionen</a></p>';
+    const backLink = '<p class="archiv-back"><a class="archiv-back-link" href="../vereinsarchiv/">← Alle Sessionen</a></p>';
     if (!session) {
       content.innerHTML = `${backLink}<p>Diese Session wurde im Archiv nicht gefunden.</p>`;
       return;
@@ -74,6 +76,7 @@ async function loadVereinsarchiv({ galleryPage = false } = {}) {
 
     content.innerHTML = `
       <article class="archiv-detail">
+        ${backLink}
         <header class="archiv-session-header">
           <img class="archiv-club-crest" src="../src/img/logo.png" width="98" height="110" alt=""/>
           <h1>
@@ -124,7 +127,7 @@ async function loadVereinsarchiv({ galleryPage = false } = {}) {
         </div>
       </article>
     `;
-    document.getElementById('vereinsarchiv-heading').hidden = true;
+    document.getElementById('vereinsarchiv-intro').hidden = true;
     if (portrait) {
       const button = document.getElementById('archiv-download');
       const errorMessage = document.getElementById('archiv-download-error');
