@@ -85,9 +85,13 @@
     gap: 1rem;
 }
 
+.header-inner .logo {
+    min-width: 0;
+}
+
 .logo img {
     width: auto;
-    max-width: 250px;
+    max-width: min(250px, 100%);
     height: 50px;
     object-fit: contain;
 }
@@ -110,6 +114,10 @@
 
 .main-menu > li {
     position: relative;
+}
+
+.header-inner .main-menu > li > a {
+    white-space: nowrap;
 }
 
 .submenu {
@@ -203,6 +211,7 @@
 
 #menu_button {
     display: none;
+    flex-shrink: 0;
     border: 1px solid rgba(255, 255, 255, 0.8);
     border-radius: 8px;
     background: transparent;
@@ -234,10 +243,8 @@
 .events-submenu a:hover, .events-submenu a:focus-visible { background: rgba(255, 255, 255, .12); }
 .events-submenu a:focus-visible { outline: 2px solid white; outline-offset: -3px; }
 .header-event-date { display: block; margin-top: .15rem; font-size: .8rem; font-weight: 400; color: #dbe6ff; }
-@media (max-width: 960px) {
+@media (max-width: 1120px) {
   .mobile-nav .events-submenu { width: auto; box-shadow: none; }
   .mobile-nav .has-submenu.is-open > .events-submenu { max-height: min(50vh, 28rem) !important; overflow-y: auto; }
-}
-@media (max-width: 960px) {
   .mobile-nav { max-height: calc(100dvh - 120px); overflow-y: auto; }
 }

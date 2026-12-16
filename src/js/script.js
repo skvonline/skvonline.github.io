@@ -61,6 +61,7 @@
     'event-calendar.js',
     'elferrat.js',
     'royals.js',
+    'vereinsarchiv.js',
     'vorstand.js',
     'sponsors.js',
     'masonry.js',

@@ -22,6 +22,7 @@ Dieses Dokument beschreibt **alle JSON-Dateien** im Projekt, inklusive:
 - [4) Datei: `vorstand.json`](#4-datei-vorstandjson)
 - [5) Datei: `elferrat.json`](#5-datei-elferratjson)
 - [6) Datei: `royals.json`](#6-datei-royalsjson)
+  - [Sessions im Vereinsarchiv](#sessions-im-vereinsarchiv)
 - [7) Datei: `linktree.json`](#7-datei-linktreejson)
 - [8) Datei: `gallerys/{xyz}.json`](#8-datei-gallerysxyzjson)
   - [8.6 Datei: `home-gallery-texts.json`](#86-datei-home-gallery-textsjson)
@@ -444,6 +445,38 @@ wird das Prinzenpaar als Karte ohne Foto dargestellt.
 ```
 
 ---
+
+### Sessions im Vereinsarchiv
+
+`src/data/sessions-archiv.json` enthält pro Session die Sessionnummer als Anzeigetext (`session`, z. B. `"48. Session"`),
+die beiden Jahre (`year`, z. B. `"2026/2027"`) und das Motto (`motto`). Der Anzeigetext beginnt mit der eindeutigen
+Sessionnummer, die im Detail-Link verwendet wird (z. B. `?session=48`). Ist das Motto unbekannt, bleibt `motto` leer.
+Jede Jahresangabe kommt im Archiv einmal vor. Über dieselbe Jahresangabe werden die Prinzenpaare aus `royals.json`
+zugeordnet, sobald dort ein passender Eintrag vorliegt.
+
+Das optionale Feld `events` enthält vergangene und bevorstehende Veranstaltungen der Session. Jeder Eintrag enthält
+`title` und, soweit bekannt, `date` im Format `JJJJ-MM-TT` oder `JJJJ-MM`.
+Die Detailseite zeigt die Veranstaltungen je Abschnitt chronologisch an. Ein Termin gilt ab dem Folgetag in
+Berliner Ortszeit als durchgeführt. Bei Monatsangaben gilt er ab dem nächsten Monat als durchgeführt.
+
+In `src/data/gallerys.json` steht der öffentliche pCloud-Stammordner einmal unter `baseUrl`. Unter `sessions` steht
+die Liste der Galerien je Sessionnummer. Aus dem Schlüssel `"48"` wird der Ordner `048-session`.
+`folder` ist der Name des Galerieordners darin, zum Beispiel `lumpenball`.
+Der ContentManager sortiert Galerien beim Export je Session nach Monat, bei gleichem Monat nach ID.
+Die `id` bestimmt die Adresse der Galerie und muss archivweit eindeutig sein. Der ContentManager generiert sie
+beim Anlegen und bei Änderungen an Sessionnummer, Titel, Veranstaltungsart, Zeitraum oder Ordner neu. Neue IDs
+bestehen aus dem Zeitraum und einer zufällig generierten UUID. `period` ist Pflicht und enthält den Galeriemonat
+im Format `JJJJ-MM`, zum Beispiel `2026-02`. Die Website zeigt ihn als „Februar 2026“ an.
+Bei einer neuen ID ändert sich die Galerieadresse.
+`eventType` enthält die Veranstaltungsart (`Sessionseröffnung`, `Lumpenball`, `Fasching`, `Narrengipfel` oder
+`Sonstiges`). `title` ist der Anzeigename und bei `Sonstiges` erforderlich.
+
+Für die einmalige Einrichtung `scripts/skv-galerie.html` als `skv-galerie.html` in den öffentlichen pCloud-Stammordner
+unter `baseUrl` hochladen. Die Sessionseite zeigt die Galerien neben dem Prinzenpaarfoto an. Sie bettet jeweils
+eine Vorschau mit dem ersten Foto ein und verlinkt auf
+`/galerie/?id=2026-11-lumpenball`. Dort liest die eingebettete Ansicht die Ordnerliste live und zeigt alle Fotos.
+Beim Download aus der großen Fotovorschau wird `src/img/logo-headline.png` als Wasserzeichen in die PNG-Datei eingebrannt.
+Beim Wechsel des Stammordners oder einer Änderung der HTML-Datei die aktuelle Fassung auf pCloud ablegen.
 
 ## 7) Datei: `linktree.json`
 

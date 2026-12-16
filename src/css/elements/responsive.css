@@ -35,22 +35,19 @@
 }
 
 
-@media (max-width: 960px) {
-    nav {
+@media (max-width: 1120px) {
+    .header-inner > nav {
         display: none;
     }
 
-    .header-socials {
-        display: none;
+    .header-inner {
+        gap: clamp(0.35rem, 1.5vw, 1rem);
     }
 
-    .mobile-nav .header-socials {
-        display: flex;
-        justify-content: center;
-        gap: 0.7rem;
-        padding: 1rem 4vw 1.2rem;
-        margin-top: 0.5rem;
-        border-top: 1px solid rgba(255, 255, 255, 0.2);
+    .header-inner > .header-socials {
+        flex-shrink: 0;
+        gap: clamp(0.25rem, 1vw, 0.45rem);
+        margin-inline-start: auto;
     }
 
     #menu_button {
@@ -120,7 +117,9 @@
         font-weight: 600;
         text-align: left;
     }
+}
 
+@media (max-width: 960px) {
     .board-details {
         bottom: -100%;
     }
