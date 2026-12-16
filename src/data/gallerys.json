@@ -3,10 +3,18 @@
   "sessions": {
     "47": [
       {
+        "eventType": "Lumpenball",
+        "title": "Lumpenball 2025",
+        "period": "2025-11",
+        "id": "2025-11-lumpenball",
+        "folder": "lumpenball"
+      },
+      {
         "eventType": "Narrengipfel",
+        "title": "1. Sandersdorfer Narrengipfel",
+        "period": "2026-03",
         "id": "2026-03-narrengipfel",
-        "folder": "narrengipfel",
-        "period": "2026-03"
+        "folder": "narrengipfel"
       }
     ]
   }
