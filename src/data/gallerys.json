@@ -4,16 +4,15 @@
     "47": [
       {
         "eventType": "Lumpenball",
-        "title": "Lumpenball 2025",
         "period": "2025-11",
-        "id": "2025-11-lumpenball",
+        "id": "lumpenball-2025-11",
         "folder": "lumpenball"
       },
       {
         "eventType": "Narrengipfel",
         "title": "1. Sandersdorfer Narrengipfel",
         "period": "2026-03",
-        "id": "2026-03-narrengipfel",
+        "id": "1-sandersdorfer-narrengipfel-2026-03",
         "folder": "narrengipfel"
       }
     ]
