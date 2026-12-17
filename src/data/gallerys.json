@@ -9,6 +9,19 @@
         "folder": "lumpenball"
       },
       {
+        "eventType": "Fasching",
+        "period": "2026-02",
+        "id": "fasching-2026-02",
+        "folder": "fasching"
+      },
+      {
+        "eventType": "Sonstiges",
+        "title": "Umzug",
+        "period": "2026-02",
+        "id": "umzug-2026-02",
+        "folder": "umzug"
+      },
+      {
         "eventType": "Narrengipfel",
         "title": "1. Sandersdorfer Narrengipfel",
         "period": "2026-03",
